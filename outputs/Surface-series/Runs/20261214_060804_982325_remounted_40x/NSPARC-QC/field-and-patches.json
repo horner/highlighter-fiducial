@@ -1,0 +1,324 @@
+{
+  "source": "C:\\Users\\AX Confocal\\Documents\\Codex\\2026-12-12\\i\\outputs\\Surface-series\\Runs\\20261214_060804_982325_remounted_40x\\NSPARC-Z2018.5-2078.5-by1.nd2",
+  "plane_count": 61,
+  "stage_z_range_um": [
+    2018.42,
+    2078.48
+  ],
+  "stage_xy_um": [
+    6137.8,
+    4845.0
+  ],
+  "method": "Equal 8 x 8 grid of 64 x 64 native pixels. Bright and dim groups are separately fixed for each channel as the 16 tiles with highest and lowest Z-averaged raw means, respectively. Local contrasts use the mean of the dim group at each plane. Patches use one-based indices in row-major order. Endpoints are percentages of each curve's measured peak. All source planes and pixels included.",
+  "bands": {
+    "FITC": {
+      "curves": {
+        "raw_field_mean": {
+          "peak_z_um": 2056.5,
+          "peak": 93.63811874389648,
+          "low": 3.27783203125,
+          "high": 25.60934829711914,
+          "low_percent_peak": 3.500531701427049,
+          "high_percent_peak": 27.349276812322127,
+          "equally_highest_planes_z_um": [
+            2056.5
+          ],
+          "half_height_lower_z_um": 2050.46849498978,
+          "half_height_upper_z_um": 2066.631045103516,
+          "apparent_full_width_half_maximum_um": 16.16255011373596
+        },
+        "raw_pixel_p99": {
+          "peak_z_um": 2055.46,
+          "peak": 540.0,
+          "low": 10.0,
+          "high": 109.0,
+          "low_percent_peak": 1.8518518518518519,
+          "high_percent_peak": 20.185185185185187,
+          "equally_highest_planes_z_um": [
+            2055.46
+          ],
+          "half_height_lower_z_um": 2049.902947368421,
+          "half_height_upper_z_um": 2065.291851851852,
+          "apparent_full_width_half_maximum_um": 15.388904483430906
+        },
+        "bright_patch_mean": {
+          "peak_z_um": 2055.46,
+          "peak": 196.3392791748047,
+          "low": 4.62811279296875,
+          "high": 42.18739318847656,
+          "low_percent_peak": 2.3572016829338827,
+          "high_percent_peak": 21.486985877602365,
+          "equally_highest_planes_z_um": [
+            2055.46
+          ],
+          "half_height_lower_z_um": 2050.365069485826,
+          "half_height_upper_z_um": 2064.8463312159042,
+          "apparent_full_width_half_maximum_um": 14.481261730078131
+        },
+        "dim_patch_mean": {
+          "peak_z_um": 2056.5,
+          "peak": 18.26947021484375,
+          "low": 1.4472198486328125,
+          "high": 6.9304351806640625,
+          "low_percent_peak": 7.921520611237877,
+          "high_percent_peak": 37.93451643186214,
+          "equally_highest_planes_z_um": [
+            2056.5
+          ],
+          "half_height_lower_z_um": 2050.2972929775906,
+          "half_height_upper_z_um": 2072.2705481182115,
+          "apparent_full_width_half_maximum_um": 21.97325514062095
+        },
+        "bright_minus_dim": {
+          "peak_z_um": 2055.46,
+          "peak": 178.75453186035156,
+          "low": 3.1808929443359375,
+          "high": 35.2569580078125,
+          "low_percent_peak": 1.779475413144181,
+          "high_percent_peak": 19.723672256520075,
+          "equally_highest_planes_z_um": [
+            2055.46
+          ],
+          "half_height_lower_z_um": 2050.382964623391,
+          "half_height_upper_z_um": 2064.2975411738935,
+          "apparent_full_width_half_maximum_um": 13.914576550502261
+        }
+      },
+      "peak_bright_patches_z_um": [
+        2056.5,
+        2055.46,
+        2055.46,
+        2057.48,
+        2055.46,
+        2055.46,
+        2055.46,
+        2056.5,
+        2057.48,
+        2056.5,
+        2055.46,
+        2055.46,
+        2056.5,
+        2054.46,
+        2053.46,
+        2055.46
+      ],
+      "peak_background_subtracted_bright_patches_z_um": [
+        2056.5,
+        2055.46,
+        2055.46,
+        2057.48,
+        2055.46,
+        2055.46,
+        2055.46,
+        2056.5,
+        2057.48,
+        2056.5,
+        2055.46,
+        2055.46,
+        2056.5,
+        2054.46,
+        2053.46,
+        2055.46
+      ],
+      "bright_tiles_one_based": [
+        21,
+        8,
+        38,
+        54,
+        42,
+        14,
+        30,
+        53,
+        20,
+        13,
+        22,
+        44,
+        37,
+        60,
+        7,
+        29
+      ],
+      "dim_tiles_one_based": [
+        1,
+        32,
+        9,
+        24,
+        3,
+        40,
+        4,
+        5,
+        15,
+        18,
+        10,
+        48,
+        16,
+        56,
+        2,
+        57
+      ],
+      "raw_detector_ceiling": 4095,
+      "saturated_pixels_all_planes": 0,
+      "saturation_fraction_all_planes": 0.0,
+      "max_plane_saturation_fraction": 0.0,
+      "settings_in_plane_events": {}
+    },
+    "TRITC": {
+      "curves": {
+        "raw_field_mean": {
+          "peak_z_um": 2055.46,
+          "peak": 0.11223602294921875,
+          "low": 0.03345489501953125,
+          "high": 0.05167388916015625,
+          "low_percent_peak": 29.807626945822854,
+          "high_percent_peak": 46.04037794847393,
+          "equally_highest_planes_z_um": [
+            2055.46
+          ],
+          "half_height_lower_z_um": 2048.782213279678,
+          "half_height_upper_z_um": 2073.982807017544,
+          "apparent_full_width_half_maximum_um": 25.200593737865802
+        },
+        "raw_pixel_p99": {
+          "peak_z_um": 2052.46,
+          "peak": 2.0,
+          "low": 1.0,
+          "high": 1.0,
+          "low_percent_peak": 50.0,
+          "high_percent_peak": 50.0,
+          "equally_highest_planes_z_um": [
+            2052.46,
+            2053.46,
+            2054.46,
+            2055.46,
+            2056.5,
+            2057.48,
+            2058.46,
+            2059.46
+          ],
+          "half_height_lower_z_um": 2051.44,
+          "half_height_upper_z_um": 2060.46,
+          "apparent_full_width_half_maximum_um": 9.019999999999982
+        },
+        "bright_patch_mean": {
+          "peak_z_um": 2055.46,
+          "peak": 0.200958251953125,
+          "low": 0.0348663330078125,
+          "high": 0.0661773681640625,
+          "low_percent_peak": 17.350037965072133,
+          "high_percent_peak": 32.93090356871678,
+          "equally_highest_planes_z_um": [
+            2055.46
+          ],
+          "half_height_lower_z_um": 2049.678947368421,
+          "half_height_upper_z_um": 2066.860661157025,
+          "apparent_full_width_half_maximum_um": 17.1817137886037
+        },
+        "dim_patch_mean": {
+          "peak_z_um": 2057.48,
+          "peak": 0.0501556396484375,
+          "low": 0.031402587890625,
+          "high": 0.0379180908203125,
+          "low_percent_peak": 62.610282932765436,
+          "high_percent_peak": 75.60085184058411,
+          "equally_highest_planes_z_um": [
+            2057.48
+          ],
+          "half_height_lower_z_um": null,
+          "half_height_upper_z_um": null,
+          "apparent_full_width_half_maximum_um": null
+        },
+        "bright_minus_dim": {
+          "peak_z_um": 2055.46,
+          "peak": 0.15118408203125,
+          "low": 0.0034637451171875,
+          "high": 0.02825927734375,
+          "low_percent_peak": 2.291077916834881,
+          "high_percent_peak": 18.69196608800969,
+          "equally_highest_planes_z_um": [
+            2055.46
+          ],
+          "half_height_lower_z_um": 2050.27397260274,
+          "half_height_upper_z_um": 2063.8834969325153,
+          "apparent_full_width_half_maximum_um": 13.609524329775468
+        }
+      },
+      "peak_bright_patches_z_um": [
+        2056.5,
+        2056.5,
+        2056.5,
+        2055.46,
+        2056.5,
+        2055.46,
+        2054.46,
+        2055.46,
+        2057.48,
+        2056.5,
+        2054.46,
+        2055.46,
+        2056.5,
+        2052.46,
+        2053.46,
+        2055.46
+      ],
+      "peak_background_subtracted_bright_patches_z_um": [
+        2056.5,
+        2056.5,
+        2056.5,
+        2055.46,
+        2056.5,
+        2055.46,
+        2054.46,
+        2055.46,
+        2057.48,
+        2056.5,
+        2054.46,
+        2055.46,
+        2056.5,
+        2052.46,
+        2053.46,
+        2055.46
+      ],
+      "bright_tiles_one_based": [
+        8,
+        54,
+        21,
+        38,
+        42,
+        14,
+        30,
+        53,
+        20,
+        13,
+        22,
+        44,
+        37,
+        60,
+        7,
+        29
+      ],
+      "dim_tiles_one_based": [
+        1,
+        32,
+        3,
+        24,
+        9,
+        40,
+        5,
+        4,
+        15,
+        18,
+        10,
+        48,
+        6,
+        16,
+        2,
+        57
+      ],
+      "raw_detector_ceiling": 4095,
+      "saturated_pixels_all_planes": 0,
+      "saturation_fraction_all_planes": 0.0,
+      "max_plane_saturation_fraction": 0.0,
+      "settings_in_plane_events": {}
+    }
+  }
+}

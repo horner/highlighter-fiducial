@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disc rim and thickness | Hydroxyapatite disc</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 "Segoe UI",system-ui,sans-serif;color:#17343c;max-width:1200px;margin:auto;padding:24px clamp(16px,4vw,52px) 48px}nav,.source{display:flex;flex-wrap:wrap;gap:.5em 1.3em}nav{border-bottom:1px solid #c6d5d0;padding-bottom:.85em;color:#355655;font-size:.94em}a{color:#09655e;text-underline-offset:.15em}header{margin-top:1.6em}small,figcaption,.note{color:#42616a}h1,h2,h3{line-height:1.12;letter-spacing:-.02em}h1{font-size:clamp(2rem,4.5vw,3.2rem);margin:.27em 0}h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:1.35em 0 .4em}h3{font-size:1rem;margin:.1rem 0 .5rem}p{max-width:84ch;margin:.45em 0 .75em}.lead{font-size:1.1em}figure{margin:.95em 0}figure img{display:block;max-width:100%;height:auto}figcaption,.note{font-size:.9rem}figcaption{margin-top:.4em}.choices{border:0;padding:0;margin:.8em 0}.choices legend{font-weight:650;margin-bottom:.3em}.choices label{display:inline-block;margin:.1em .42em .3em 0;background:#f0f5f3;padding:.33em .55em;border-radius:.3em;cursor:pointer;font-variant-numeric:tabular-nums}.choices input{accent-color:#126658;margin-left:0}.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85em;max-width:1030px}.panels figure{margin:0}.frame{position:relative;background:#030505}.frame img{width:100%}.scale{position:absolute;left:5%;bottom:6%;width:22.51%;color:white;font-size:clamp(.68rem,2vw,.92rem);text-shadow:0 1px 3px #000;border-bottom:3px solid white;box-shadow:0 1px 0 #444}.source{margin-top:1em}output{font-variant-numeric:tabular-nums}.line{border-top:1px solid #cbdbd7;padding-top:1em}[hidden]{display:none!important}
+@media(max-width:620px){.panels{grid-template-columns:1fr}.choices label{font-size:.9rem}body{padding-top:14px}}@media print{body{padding:0;font-size:10pt}nav,.choices,.source,.secondary-link{display:none}figure,.panels{break-inside:avoid}.wide{max-height:145mm;object-fit:contain}}
+</style></head><body>
+<nav aria-label="Report pages"><a href="Run-record.html">1 · Acquisition record</a><a href="3D-surface.html">2 · Disc face height</a><a href="Raw-fluorescence.html">3 · Four-channel fluorescence</a><strong aria-current="page">4 · Disc rim and thickness</strong></nav>
+<header><small>Hydroxyapatite disc · Nikon Ti2 · 12 December 2026</small>
+<h1>Where the disc ends</h1><p><a href="3D-surface.html">For the Z height of the disc face, open the surface-focus measurements on page 2.</a></p>
+<p class="lead"><strong>The outer rim is visible in the earlier 4× scan at point 4, Graffiti green.</strong> The curved boundary in AX transmitted light follows the perimeter in the brightfield overview. Disc thickness remains unmeasured because the saved sections do not identify both mineral faces at the same location.</p></header>
+<figure><a href="Disc-rim-4x.png"><img class="wide" src="@@RIM_FIGURE@@" alt="Matched brightfield and transmitted-light views of the outer perimeter along the left side of 4× point 4."></a></figure>
+<p>Along the lower arc marked by the arrows, the boundary in the two images agreed to within two AX pixels across 15 sampled rows. In all three AX planes it stayed within one pixel of its middle-plane position.</p>
+<h2>Follow the rim through the three recorded planes</h2>
+<p>Look along the left side of the transmitted-light field for the curved disc boundary. The matching 488 nm view shows where the ink fluoresces. Both panels show the same 4.44 mm square at the same stage Z.</p>
+<fieldset id="plane-choices" class="choices" hidden><legend>Recorded plane</legend>
+<label><input type="radio" name="plane" value="0">1 · 4357.16 µm</label>
+<label><input type="radio" name="plane" value="1" checked>2 · 4365.12 µm</label>
+<label><input type="radio" name="plane" value="2">3 · 4373.20 µm</label></fieldset>
+<div class="panels">
+<figure><h3>AX transmitted light</h3><div class="frame"><img id="td" width="512" height="512" src="@@TD_MIDDLE@@" alt="Native field in transmitted light"><span class="scale">1 mm</span></div></figure>
+<figure><h3>AX fluorescence · 488 nm excitation</h3><div class="frame"><img id="gfp" width="512" height="512" src="@@GFP_MIDDLE@@" alt="The same field in 488 nm fluorescence"><span class="scale">1 mm</span></div></figure>
+</div>
+<p class="note"><output id="plane-readout" aria-live="polite">Plane 2 of 3 at stage Z 4365.12 µm.</output> The three planes span 16.04 µm. Each channel uses fixed contrast across the three planes. Sampling is 8.676 µm per pixel.</p>
+<h2>What the blurry 10× volume contains</h2>
+<p>The 10× point 3 field lies inside the disc. Its 13 fluorescence planes sample the yellow ink at 4 µm intervals over 48 µm. In the rotating view the initial 8× vertical exaggeration stretches fluorescence across adjacent planes; the dashed outline is the scan boundary. Neither defines the mineral sidewall.</p>
+<figure><a href="Disc-boundary-evidence.png"><img class="wide" src="@@SECTION_FIGURE@@" alt="The 4× mosaic locates point 3 inside the disc. Its 10× fluorescence section spans 48 micrometres without two identifiable mineral faces."></a></figure>
+<p>In the five 10× fields, the AX transmitted-light stacks and the longer Fi3 brightfield focus surveys also lack a verified pair of near and far mineral faces at a common XY position. A through-focus scan at point 3 covered 96 µm. Its sharpest ink texture establishes a focus position. The thickness of the disc remains unknown.</p>
+<h2>How to measure thickness</h2>
+<p>A calibrated side-on image with both faces visible would give a direct thickness measurement. For an optical Z measurement in the current mount, first locate both faces at the same XY near the rim within verified objective clearance, then calibrate the axial distance through the mount. If only one face can be identified, report the rim location and leave thickness unmeasured.</p>
+<p class="source line"><a href="../AX_surface_stack.nd2">Original 4× AX stack</a><a href="../Disk-overview.png">Full brightfield overview</a><a href="Runs/20261212_192213_249714_10x_ax/10x_ax.nd2">10× AX and transmitted-light stack</a><a href="Focus-surveys/Fi3-190855722840/10x-Fi3-five-inks-4271-4359.nd2">Five-point brightfield focus survey</a></p>
+<script type="application/json" id="planes">@@PLANES@@</script>
+<script>
+const series = JSON.parse(document.getElementById('planes').textContent);
+const choices = document.getElementById('plane-choices');
+choices.hidden = false;
+choices.addEventListener('change', event => {
+  const index = Number(event.target.value);
+  for (const channel of ['td','gfp']) document.getElementById(channel).src = series.images[channel][index];
+  document.getElementById('plane-readout').textContent = 'Plane '+(index+1)+' of 3 at stage Z '+series.z[index].toFixed(2)+' µm.';
+});
+</script></body></html>

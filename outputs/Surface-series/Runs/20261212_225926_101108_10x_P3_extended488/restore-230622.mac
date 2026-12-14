@@ -1,0 +1,93 @@
+
+char msg[600];
+char name[256];
+char route[256];
+char obj[256];
+char oc[256];
+char mic[256];
+char device[1024];
+char before[1024];
+char after[1024];
+double x;double y;double z;double mainZ;double lo;double hi;
+double top;double bottom;double home;double step;
+int type;int count;int defined;int shutter;
+
+strcpy(msg,"Stopped: P3 instrument preflight");
+strcpy(msg,"Stopped at guard 16 in restore-230622");
+if(ND_IsInExperimentCapture()) goto done;
+strcpy(msg,"Stopped at guard 17 in restore-230622");
+if(Get_Info(INFO_LIVESTATUS)) goto done;
+strcpy(msg,"Stopped at guard 18 in restore-230622");
+if(GetCurrentObjMagnification()!=10) goto done;
+strcpy(msg,"Stopped at guard 19 in restore-230622");
+if(Stg_GetPFSStatus()!=3) goto done;
+GetCurrentLightPathName(route,256);
+strcpy(msg,"Stopped at guard 21 in restore-230622");
+if(strcmp(route,"AX")!=0) goto done;
+strcpy(msg,"Stopped at guard 22 in restore-230622");
+if(ND_MP_GetCount()!=5) goto done;
+ND_GetMultipointName(0,2,name);
+strcpy(msg,"Stopped at guard 24 in restore-230622");
+if(strcmp(name,"grafitti yellow")!=0) goto done;
+strcpy(msg,"Stopped at guard 25 in restore-230622");
+if(StgGetPos(&x,&y,&z)!=1) goto done;
+strcpy(msg,"Stopped at guard 26 in restore-230622");
+if(StgGetPosZ(&mainZ,0)!=1) goto done;
+strcpy(msg,"Stopped at guard 27 in restore-230622");
+if(abs(x-5468.90)>1) goto done;
+strcpy(msg,"Stopped at guard 28 in restore-230622");
+if(abs(y-5014.40)>1) goto done;
+strcpy(msg,"Stopped at guard 29 in restore-230622");
+if(abs(z-mainZ)>0.5) goto done;
+
+GetSelectedOptConf(obj,oc,mic,256);
+if(strcmp(oc,"Nikon AX:P3_488only_20261212_225926_101108")!=0)
+{
+strcpy(msg,"Stopped at guard 34 in restore-230622");
+if(strcmp(oc,"Nikon AX:Ink_20261212_AX_10x_GFP15")!=0) goto done;
+}
+strcpy(msg,"Stopped at guard 36 in restore-230622");
+if(z<0) goto done;
+strcpy(msg,"Stopped at guard 37 in restore-230622");
+if(z>4372.5) goto done;
+if(abs(z-4294.0)>0.25) StgMoveMainZ(4294.0,0);
+SelectOptConf("Nikon AX:Ink_20261212_AX_10x_GFP15");
+Wait(0.3);
+
+strcpy(msg,"Stopped: P3 instrument preflight");
+strcpy(msg,"Stopped at guard 43 in restore-230622");
+if(ND_IsInExperimentCapture()) goto done;
+strcpy(msg,"Stopped at guard 44 in restore-230622");
+if(Get_Info(INFO_LIVESTATUS)) goto done;
+strcpy(msg,"Stopped at guard 45 in restore-230622");
+if(GetCurrentObjMagnification()!=10) goto done;
+strcpy(msg,"Stopped at guard 46 in restore-230622");
+if(Stg_GetPFSStatus()!=3) goto done;
+GetCurrentLightPathName(route,256);
+strcpy(msg,"Stopped at guard 48 in restore-230622");
+if(strcmp(route,"AX")!=0) goto done;
+strcpy(msg,"Stopped at guard 49 in restore-230622");
+if(ND_MP_GetCount()!=5) goto done;
+ND_GetMultipointName(0,2,name);
+strcpy(msg,"Stopped at guard 51 in restore-230622");
+if(strcmp(name,"grafitti yellow")!=0) goto done;
+strcpy(msg,"Stopped at guard 52 in restore-230622");
+if(StgGetPos(&x,&y,&z)!=1) goto done;
+strcpy(msg,"Stopped at guard 53 in restore-230622");
+if(StgGetPosZ(&mainZ,0)!=1) goto done;
+strcpy(msg,"Stopped at guard 54 in restore-230622");
+if(abs(x-5468.90)>1) goto done;
+strcpy(msg,"Stopped at guard 55 in restore-230622");
+if(abs(y-5014.40)>1) goto done;
+strcpy(msg,"Stopped at guard 56 in restore-230622");
+if(abs(z-mainZ)>0.5) goto done;
+
+GetSelectedOptConf(obj,oc,mic,256);
+strcpy(msg,"Stopped at guard 59 in restore-230622");
+if(strcmp(oc,"Nikon AX:Ink_20261212_AX_10x_GFP15")!=0) goto done;
+strcpy(msg,"Stopped at guard 60 in restore-230622");
+if(abs(z-4294.0)>0.5) goto done;
+sprintf(msg,"OK P3 idle; original AX preset; XYZ %f %f %f","x,y,z");
+
+done:
+WriteFile("C:/Users/AX Confocal/Documents/Codex/2026-12-12/i/outputs/Surface-series/Runs/20261212_225926_101108_10x_P3_extended488/restore-230622-status.txt",msg,2*strlen(msg));

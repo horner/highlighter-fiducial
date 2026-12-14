@@ -1,0 +1,15 @@
+{
+  "preset": "Nikon AX:P3_488only_20261212_225846_975947",
+  "originalPreset": "Nikon AX:Ink_20261212_AX_10x_GFP15",
+  "originalZ": 4293.96,
+  "point": 3,
+  "stageXY": [
+    5468.9,
+    5014.4
+  ],
+  "objective": "10x dry",
+  "upperBoundUm": 4372.0,
+  "wavelengthNm": 488,
+  "gainPct": 15,
+  "laserPct": 0.2
+}

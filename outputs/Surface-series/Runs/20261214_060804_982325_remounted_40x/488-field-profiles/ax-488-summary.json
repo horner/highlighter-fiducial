@@ -1,0 +1,89 @@
+{
+  "label": "AX",
+  "source": "AX-Z2018.5-2078.5-by0.5.nd2",
+  "channel": "GFP",
+  "bitsCeiling": 4095,
+  "px": 0.86316745750311,
+  "py": 0.86316745750311,
+  "H": 512,
+  "W": 512,
+  "yStart": 252,
+  "yStop": 260,
+  "n": 121,
+  "xy": [
+    6137.8,
+    4845.0
+  ],
+  "settings": [
+    [
+      15.0,
+      0.2
+    ]
+  ],
+  "cameraToStageOrientation": [
+    -0.999682577030578,
+    -0.025194149747560093,
+    0.025194149747560093,
+    -0.999682577030578
+  ],
+  "low": 2018.48,
+  "high": 2078.48,
+  "step": 0.5,
+  "fieldSizeUm": [
+    441.9417382415923,
+    441.9417382415923
+  ],
+  "stripWidthUm": 6.90533966002488,
+  "tileRule": "8 by 8 equal non-overlapping raw-mean tiles. Require an interior measured maximum; the decline to each endpoint must be at least 15% of the raw maximum and at least three noise standard deviations (MAD of second differences / sqrt(6)). Exclude competing local maxima >3 planes away within 4% of the peak-to-endpoint amplitude. No background subtraction.",
+  "saturationCount": 0,
+  "maxSaturationPlane": 0,
+  "totalPixels": 31719424,
+  "rawMin": 26,
+  "rawMax": 554,
+  "bracketedTileCount": 49,
+  "lowEndpointTileCount": 0,
+  "highEndpointTileCount": 0,
+  "bracketedTileRangeUm": [
+    2052.44,
+    2055.48,
+    2059.48
+  ],
+  "fieldMean": {
+    "peak": 93.30440139770508,
+    "peakZ": 2054.96,
+    "peakZs": [
+      2054.96
+    ],
+    "first": 51.22465133666992,
+    "last": 58.80190658569336,
+    "lowFraction": 0.5490057335915758,
+    "highFraction": 0.6302157851595162
+  },
+  "fieldMedian": {
+    "peak": 64.0,
+    "peakZ": 2054.96,
+    "peakZs": [
+      2054.96,
+      2055.48,
+      2055.96,
+      2056.46,
+      2056.98,
+      2057.46
+    ],
+    "first": 51.0,
+    "last": 56.0,
+    "lowFraction": 0.796875,
+    "highFraction": 0.875
+  },
+  "fieldP95": {
+    "peak": 224.0,
+    "peakZ": 2054.96,
+    "peakZs": [
+      2054.96
+    ],
+    "first": 59.0,
+    "last": 82.0,
+    "lowFraction": 0.26339285714285715,
+    "highFraction": 0.36607142857142855
+  }
+}

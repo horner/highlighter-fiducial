@@ -1,0 +1,118 @@
+10× NSPARC pilot — fault and stage readback
+12 December 2026, local workstation time (America/Indianapolis)
+
+The five 10× Fi3 brightfield images were saved. The first NSPARC attempt
+at 18:39 produced no ND2 or completion-status file. After reconnecting,
+a four-channel, nine-plane NSPARC pilot was saved at Graffiti yellow, point 3.
+A subsequent Fi3 through-focus series placed the sharpest ink texture at
+Z 4304.92 µm, approximately 60.2 µm below the last pre-fault reading.
+
+Timeline
+
+18:35:57.715–18:35:59.950  NIS recorded five successful Fi3 captures. The
+    10× ND2 contains five RGB fields. At point 3 the file records a Ti2 Z
+    readback of 4365.04 µm. This is one light image at a starting focus.
+18:37:43.083–18:37:43.439  NIS requested a move to point 3, Graffiti yellow.
+    The Ti2 callback reported X 5468.9, Y 5014.4, Z 4365.20 µm on arrival.
+18:38:31.925  Last Ti2 SDK position-status sample before the Windows fault:
+    X 5468.9, Y 5014.4, Z 4365.14 µm. NIS recorded the same Z at 18:38:31.926.
+    There is no position sample at the instant of the fault.
+18:38:53.668  NIS logged successful selection of the saved NSPARC optical
+    preset Ink_20261212_NSPARC_Final488. At 18:39:02.935 the NIS process
+    logged the command line containing the 10× pilot macro. At 18:39:12.927
+    Ti2 confirmed PFS off; the last pre-fault NIS entry was a device-database
+    commit at 18:39:13.378. A received command does not prove execution of
+    every instruction in the pilot.
+18:39:17.418  Windows Application Error 1000, record 214260, reported an
+    access violation (0xc0000005) in v6_gnr_optconf.dll, offset 0x1228e0,
+    for nis_ar.exe. This identifies the faulting module. The precise trigger
+    within the module is undetermined.
+18:40:23.425–18:40:59.425  Eighteen Ti2 SDK position-status samples reported
+    the same X and Y and Z between 4365.14 and 4365.16 µm. NIS independently
+    recorded Z 4365.16 µm at 18:40:28.488. At 18:40:32.363 Windows logged
+    a second exception in the same process, module and offset (event 1000,
+    record 214262, code 0xc000041d). The last SDK sample was Z 4365.14 µm.
+18:41:55.217  The Nikon SDK logged disconnect completion and SDK termination.
+18:50  Fresh readback after reconnecting: X 5468.9, Y 5014.4, Z 4365.08 µm.
+    NIS reported the 10× objective, AX NSPARC route, five points, no capture,
+    and no live feed. XY matched the pre-fault location; Z differed by 0.06 µm.
+
+Recorded travel and requested travel
+
+At the earlier 4× point-3 field, saved Z coordinates at the three acquired
+planes were 4357.18, 4365.22, 4373.26 µm on NSPARC and 4357.08, 4365.10,
+4373.12 µm on AX. Those measurements describe the old objective and original
+XY field. They do not establish a collision-safe envelope at the recentered
+10× field or at higher magnification.
+
+The failed 18:39 pilot requested one field, 19 planes, relative −45 to +45 µm
+at 5 µm intervals. If centered on the last measured Z of 4365.14 µm, its
+endpoints would be 4320.14 and 4410.14 µm. Neither endpoint was recorded
+during that attempt.
+This was a requested range, not a measured travel limit or a validated
+surface range. The clearance setting for objective changes addresses turret
+exchange and stage initialization; it does not validate a specimen Z scan.
+
+Recovery imaging at point 3
+
+The 18:53 recovery run produced the first complete 10× NSPARC Z pilot. Its
+nine planes span measured Z 4357.00–4373.00 µm, at 2 µm nominal intervals,
+with four saved channels (DAPI, FITC, TRITC and Cy5). XY remained 5468.9,
+5014.4 µm. These planes sampled the vicinity of the recovery readback.
+
+The Fi3 series included one stationary reference and 24 withdrawal planes.
+All 25 images recorded point 3 at the same XY, with measured Z spanning
+4268.98–4364.98 µm. The registered ink texture gave its strongest median
+focus score at an interior plane, 4304.92 µm (Fi3-15.nd2); detail softened
+on either side. This was 60.22 µm below the final pre-fault reading and
+60.16 µm below the post-reconnect reading. During the earlier logged
+4×→10× turret exchange, the main Ti2 ZDrive retracted from 4365.56 to
+499.98 µm and returned to 4365.54 µm at fixed XY. Decreasing the main
+ZDrive reading was the withdrawal direction on this installation.
+
+Windows recorded a software exception. The Ti2 readings on either side
+of the fault provide no measurement of objective contact, force, or an
+unexpected Z excursion. They cannot establish or rule out physical contact.
+The 60.22 µm focus difference is an optical measurement against the old
+starting coordinate, not a mechanical clearance or collision measurement.
+The 4304.92 µm value applies to this point, objective and sample mounting.
+
+Evidence
+
+• NIS application log, retained under the process's 2 December start date:
+  C:\ProgramData\Laboratory Imaging\Platform\Logfiles\lxapp_2026-12-02.log
+• Ti2 SDK status and microscope device logs:
+  C:\ProgramData\Nikon\Shared\Data\Ti2\Log\DebugTi2_20261212(0001).txt
+  C:\ProgramData\Nikon\Shared\Data\Ti2\Log\DebugTi2Mic_01_20261212(0001).txt
+  The earlier reconnect appears in DebugTi2_20261202(0001).txt in that folder.
+• Windows Event Viewer > Windows Logs > Application. Application Error
+  records 214260 and 214262; Windows Error Reporting records 214261 and 214263.
+• Relative to this report:
+  Runs\20261212_183551_808329_10x_light\10x_light.nd2
+  Runs\20261212_183856_346429_10x_nsparc_pilot\10x_nsparc_pilot-diagnostic.mac.txt
+  Configuration\01-objective-clearance.png
+  Configuration\06-recovery-10x-coordinate.png
+  Runs\20261212_185315_819341_10x_nsparc_pilot\10x_nsparc_pilot.nd2
+  Runs\20261212_185315_819341_10x_nsparc_pilot\frame-positions.csv
+  Recovery-10x\P3-Fi3-at-recovery-Z.nd2 and P3-Fi3-withdraw-185916\Fi3-01
+  through Fi3-24.nd2 (withdrawal files in the Recovery-10x subdirectory)
+  Recovery-10x\P3-Fi3-focus-profile.png
+  ..\NSPARC_CF_surface_stack.nd2 and ..\AX_surface_stack.nd2, Events table,
+  point index 2, Ti2 ZDrive in µm.
+
+Completed 10× acquisition after focus recovery
+
+Both final files were read back with five positions and 13 measured Z planes
+at 4 µm intervals. NSPARC recorded four fluorescence channels. AX recorded
+the same four excitation bands plus transmitted light. At 488 nm, all four
+highlighters showed an interior texture peak on both systems. Sharpie green
+at point 5 still peaked at the top, Z 4364.02 µm (NSPARC) and 4364.06 µm
+(AX). A surface focus has not been established at P5.
+
+At 19:23:51, after the run, NIS reported the dry 10× lens at point 3 on AX,
+X 5468.90, Y 5014.40 and Z 4293.94 µm. Acquisition and Live were both off,
+with five mark-centered positions in the working list. The 20× and 40×
+objectives require an on-site clearance check for the current full slide.
+
+The comparisons, screenshots, ND2 file links, final detector settings and
+rerunnable archive are in Run-record.html in this directory.

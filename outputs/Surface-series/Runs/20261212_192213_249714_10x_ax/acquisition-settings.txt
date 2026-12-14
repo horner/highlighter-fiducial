@@ -1,0 +1,88 @@
+10x_ax.nd2
+Microscope(objectiveMagnification=10.0, objectiveName='PLAN APO λD 10x OFN25 DIC N1', objectiveNumericalAperture=0.45, zoomMagnification=1.0, immersionRefractiveIndex=1.0, projectiveMagnification=None, pinholeDiameterUm=19.156711111111115, modalityFlags=['fluorescence', 'laserScanConfocal', 'gaasp'])
+Pixel and Z spacing (um): VoxelSize(x=3.436322635305582, y=3.436322635305582, z=4.0)
+
+AX
+Configuration:
+	Detector mode: Multi-Channel
+	Scanner: Galvano Bidirectional
+	Scan Mode: Band
+	Resolution: 512 x 512
+	Dwell Time: 1.0 usec
+	Channel Series: Balanced
+	Series Mode: Line Series
+		Channel Series Pass 1:
+			[GFP, RFP, TD]
+		Channel Series Pass 2:
+			[DAPI, Cy5]
+
+Components:
+Component GFP:
+	Detector: 2
+	Emission Range: 500 nm - 550 nm
+	Gain: 15.0
+	Offset: 0
+	Pinhole Size: 19.2 µm
+	First DM: 405/488/561/640 (Position 1)
+	Laser 488 nm:
+		Enabled
+		Power: 0.2
+		Laser Port: Standard
+
+Component RFP:
+	Detector: 3
+	Emission Range: 577 nm - 622 nm
+	Gain: 22.2
+	Offset: 0
+	Pinhole Size: 19.2 µm
+	First DM: 405/488/561/640 (Position 1)
+	Laser 561 nm:
+		Enabled
+		Power: 1.0
+		Laser Port: Standard
+
+Component DAPI:
+	Detector: 1
+	Emission Range: 429 nm - 474 nm
+	Gain: 50.0
+	Offset: 0
+	Pinhole Size: 19.2 µm
+	First DM: 405/488/561/640 (Position 1)
+	Laser 405 nm:
+		Enabled
+		Power: 1.0
+		Laser Port: Standard
+
+Component Cy5:
+	Detector: 4
+	Emission Range: 650 nm - 850 nm
+	Gain: 50.0
+	Offset: 0
+	Pinhole Size: 19.2 µm
+	First DM: 405/488/561/640 (Position 1)
+	Laser 640 nm:
+		Enabled
+		Power: 1.0
+		Laser Port: Standard
+
+TD:
+	Gain: 38.7
+	Offset: 0
+	Pinhole Size: 19.2 µm
+	First DM: 405/488/561/640 (Position 1)
+	Laser 488 nm
+	Laser Port: None
+		Enabled
+		Power: 0.2
+
+Scan Area:
+	Zoom: 1.00
+	Offset X: 0.00
+	Offset Y: 0.00
+	Rotation: 0.00
+
+Misc:
+	Detector Port: Standard
+	Image Mode: Normal
+	IR Filter Position: Out
+

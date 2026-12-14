@@ -1,0 +1,75 @@
+{
+  "source": "C:\\Users\\AX Confocal\\Documents\\Codex\\2026-12-12\\i\\outputs\\Surface-series\\Runs\\20261214_060804_982325_remounted_40x\\AX-Z2018.5-2078.5-by0.5.nd2",
+  "detector": "Nikon fluorescence",
+  "channel": "GFP",
+  "bit_depth": 12,
+  "objective_x": 40.0,
+  "image_native_yx": [
+    512,
+    512
+  ],
+  "pixel_xy_um": [
+    0.86316745750311,
+    0.86316745750311
+  ],
+  "point_index": 1,
+  "na": 0.95,
+  "varying_capture_settings": {},
+  "plane_count": 121,
+  "z_range_um": [
+    2018.48,
+    2078.48
+  ],
+  "median_step_um": 0.5,
+  "median_stage_xy_um": [
+    6137.8,
+    4845.0
+  ],
+  "metric": "Tile mean above fixed local reference (counts)",
+  "status_counts": {
+    "bracketed": 22,
+    "low signal": 3
+  },
+  "bracketed_peak_stage_z_um": [
+    2054.46,
+    2055.96,
+    2054.46,
+    2053.4,
+    2059.48,
+    2055.96,
+    2055.96,
+    2054.46,
+    2059.48,
+    2056.46,
+    2054.96,
+    2054.46,
+    2053.4,
+    2053.9,
+    2054.46,
+    2054.96,
+    2054.96,
+    2053.4,
+    2052.94,
+    2053.9,
+    2055.48,
+    2063.46
+  ],
+  "bracketed_peak_distribution_um": {
+    "min": 2052.94,
+    "median": 2054.71,
+    "max": 2063.46
+  },
+  "displayed_tile": 13,
+  "displayed_peak_stage_z_um": 2054.96,
+  "displayed_status": "bracketed",
+  "reference_tiles": [
+    1,
+    10,
+    15,
+    3,
+    25,
+    12
+  ],
+  "fluorescence_min_peak_counts_above_ref": 3.106967413350482,
+  "interpretation": "Tile maxima describe optical features. Assigning a mineral interface requires independent identification of that surface."
+}

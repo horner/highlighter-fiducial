@@ -1,0 +1,25 @@
+Independent 10× brightfield comparison at the three stack boundaries
+
+The 23-plane survey ended near Z 4359 µm. An earlier, independent stationary
+10× Fi3 run recorded the same centered XY fields around 4365 µm. Both used
+2880 × 2048 RGB, 220 ms exposure, 2× gain, the same calibrated pixel size,
+white balance, binning and camera sharpness. The same central and four
+surrounding 130 µm patches were used for both measurements. Each ratio is
+sharpness in the older frame divided by sharpness at the newer stack edge.
+
+P1  BIC green. Survey edge 4358.90 µm; independent frame 4365.66 µm.
+  Median ratio 0.90. Three patches weakened at 4365.66; two strengthened. Mixed field evidence places the center near the peak without a single verified Z for the whole field.
+
+P2  BIC yellow. Survey edge 4359.04 µm; independent frame 4365.40 µm.
+  Median ratio 0.68. Four patches weakened by 28% or more at 4365.40; the fifth changed by under 1%. A local peak near the 4359.04 plane is supported across the separate runs.
+
+P5  Sharpie green. Survey edge 4358.88 µm; independent frame 4365.34 µm.
+  Median ratio 1.60. All five patches strengthened at 4365.34. A peak has not been bracketed; features are sharper at the higher measured Z.
+
+The stationary frames may locate a turnover between runs. They are single
+observations with no sample on their far side, and the survey alone has no
+upper-side bracket for these marks. P3 and P4 retain their survey-verified
+interior centers. The original focus acceptance and XML decision are unchanged.
+
+Stationary source: Runs/20261212_183551_808329_10x_light/10x_light.nd2
+Survey source: 10x-Fi3-five-inks-4271-4359.nd2

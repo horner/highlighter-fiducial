@@ -1,0 +1,31 @@
+{
+  "first": "NSPARC",
+  "second": "AX",
+  "sourceFiles": [
+    "NSPARC-Z2018.5-2078.5-by1.nd2",
+    "AX-Z2018.5-2078.5-by0.5.nd2"
+  ],
+  "patch_count": 49,
+  "tile_width_um": 55.24271728019904,
+  "stage_center_separation_um": 0.0,
+  "raw_mip_pearson": 0.9742430399798816,
+  "log_filtered_mip_pearson": 0.909252266166649,
+  "phase_correlation_shift_px": [
+    -0.3915310763339903,
+    -0.01203972749993909
+  ],
+  "phase_correlation_response": 0.898688648827374,
+  "median_AX_minus_NSPARC_um": -1.0199999999999818,
+  "mean_AX_minus_NSPARC_um": -1.098775510204066,
+  "percentiles10_90_AX_minus_NSPARC_um": [
+    -1.636,
+    -0.5
+  ],
+  "full_range_AX_minus_NSPARC_um": [
+    -2.0599999999999454,
+    0.01999999999998181
+  ],
+  "within_1_1um": 32,
+  "within_2_1um": 49,
+  "spearman_peak_height": 0.9041732650709734
+}

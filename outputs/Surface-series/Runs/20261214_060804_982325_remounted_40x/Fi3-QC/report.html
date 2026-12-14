@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40× transmitted-light focus on the remounted disc</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:1020px;margin:2rem auto;padding:0 1.2rem;color:#172f32}
+h1{line-height:1.15;font-weight:650} h2{font-size:1.22em;margin-top:2rem} a{color:#135b80}
+figure{margin:1.6rem 0} img{max-width:100%;height:auto;display:block} figcaption{font-size:.9em;color:#425454}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums} th,td{padding:.4em;text-align:left;border-bottom:1px solid #cbd8d5}
+</style>
+<main><h1>Where the remounted field comes into focus at 40×</h1>
+<p><strong>Stage Z 2062.50 µm is a practical focus coordinate for the mottled transmitted-light texture at this field.</strong>
+Fifteen of 25 regions showed a distinct peak at the intermediate texture scale, spanning 2056.50–2066.52 µm. The physical height of the hydroxyapatite face remains undetermined.</p>
+<figure><img src="color-detail.png" alt="Three fixed-display brightfield planes and three matched enlargements of a dark spot">
+<figcaption>The green-blue field contains small dark spots that persist across the scan. The broad mottling and its finer detail change with Z. The box marks the same 17.5 µm region in all three images. The center image illustrates the interior plane at 2056.50 µm.</figcaption></figure>
+<h2>Focus depends on which features are measured</h2>
+<table><thead><tr><th>Gaussian filter scales (µm)</th><th>Regions with a bracketed peak</th><th>Median peak Z (µm)</th><th>Range among those regions (µm)</th></tr></thead><tbody>
+<tr><td>0.44–1.31</td><td>11 / 25</td><td>2058.52</td><td>2056.50–2062.50</td></tr>
+<tr><td>0.87–2.62</td><td>15 / 25</td><td>2062.50</td><td>2056.50–2066.52</td></tr>
+<tr><td>1.75–5.24</td><td>14 / 25</td><td>2067.51</td><td>2064.52–2070.50</td></tr>
+<tr><td>3.49–10.47</td><td>2 / 25</td><td>2069.50</td><td>2068.50–2070.50</td></tr>
+<tr><td>5.24–15.71</td><td>0 / 25</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<figure><img src="texture-scale.png" alt="Five curves showing how the best focus shifts with filter scale; map of qualifying intermediate-scale tiles">
+<figcaption>Each line shows the median across 25 fixed regions after scaling each region to its own peak. Gray map cells lacked a bracketed peak at the intermediate scale. At the coarsest scale, overall contrast was still increasing at the high-Z endpoint.</figcaption></figure>
+<p>The fine, native-pixel gradient measure produced four boundary peaks and 21 weak interior maxima. None of those 25 regions met the endpoint drop criterion. Filtering at several spatial scales exposed the focus dependence of the broader texture. The filters are specified by their Gaussian standard deviations. Neither filter scale nor axial spread measures physical thickness.</p>
+<details><summary>Acquisition and measurement details</summary>
+<p>The Nikon DS-Fi3 recorded 31 RGB planes at 40×, with the exposure fixed at 30 ms. Encoder Z ran from 2018.46 to 2078.50 µm in nominal 2 µm steps at X 6137.80, Y 4845.00 µm. Each 2880 × 2048 frame covers 314.2 × 223.4 µm at 0.1091 µm/pixel. Mean green intensity was 190.5–191.5 of 255 and no green pixels reached 255.</p>
+<p>The analysis averaged native green pixels in 4 × 4 blocks. For each spatial scale, it subtracted two Gaussian-smoothed images and averaged the squared difference in a fixed 5 × 5 grid. A bracketed peak required an interior maximum, at least a 15% decline at both ends, contrast greater than three robust estimates of axial measurement noise, and no second comparably prominent maximum. The intermediate optical coordinate was selected after viewing the stack.</p>
+</details>
+<p><a href="../Fi3-Z2018.5-2078.5-by2-fixed.nd2">Raw RGB Z-stack</a> · <a href="texture-tiles.csv">Focus by region and scale</a> · <a href="texture-profiles.csv">Per-plane texture profiles</a> · <a href="focus.png">Native-pixel gradient assessment</a></p></main>
+</html>

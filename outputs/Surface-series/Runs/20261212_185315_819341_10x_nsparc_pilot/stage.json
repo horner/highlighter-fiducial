@@ -1,0 +1,9 @@
+{
+  "target": "10x_nsparc_pilot.nd2",
+  "mode": "nsparc",
+  "objective": 10,
+  "pilot": true,
+  "half_range": 8.0,
+  "step": 2.0,
+  "working_points": true
+}

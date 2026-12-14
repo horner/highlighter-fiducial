@@ -1,0 +1,53 @@
+
+char msg[600];
+char name[256];
+char route[256];
+char obj[256];
+char oc[256];
+char mic[256];
+char device[1024];
+char before[1024];
+char after[1024];
+double x;double y;double z;double mainZ;double lo;double hi;
+double top;double bottom;double home;double step;
+int type;int count;int defined;int shutter;
+
+strcpy(msg,"Stopped: P3 instrument preflight");
+if(ND_IsInExperimentCapture() || Get_Info(INFO_LIVESTATUS)) goto done;
+if(GetCurrentObjMagnification()!=10 || Stg_GetPFSStatus()!=3) goto done;
+GetCurrentLightPathName(route,256);
+if(strcmp(route,"AX")!=0) goto done;
+if(ND_MP_GetCount()!=5) goto done;
+ND_GetMultipointName(0,2,name);
+if(strcmp(name,"grafitti yellow")!=0) goto done;
+if(StgGetPos(&x,&y,&z)!=1 || StgGetPosZ(&mainZ,0)!=1) goto done;
+if(abs(x-5468.90)>1 || abs(y-5014.40)>1 || abs(z-mainZ)>0.5) goto done;
+
+if(abs(z-4294.0)>0.5) goto done;
+GetSelectedOptConf(obj,oc,mic,256);
+if(strcmp(oc,"Nikon AX:Ink_20261212_AX_10x_GFP15")!=0) goto done;
+if(ExistFile("C:/Users/AX Confocal/Documents/Codex/2026-12-12/i/outputs/Surface-series/Runs/20261212_225846_975947_10x_P3_extended488/P3-registration-488.nd2")) goto done;
+RestoreOptConfEx("C:/Users/AX Confocal/Documents/Codex/2026-12-12/i/outputs/Surface-series/Runs/20261212_225846_975947_10x_P3_extended488/AX-488-only.xml",2);
+SelectOptConf("Nikon AX:P3_488only_20261212_225846_975947");
+Wait(0.4);
+
+strcpy(msg,"Stopped: P3 instrument preflight");
+if(ND_IsInExperimentCapture() || Get_Info(INFO_LIVESTATUS)) goto done;
+if(GetCurrentObjMagnification()!=10 || Stg_GetPFSStatus()!=3) goto done;
+GetCurrentLightPathName(route,256);
+if(strcmp(route,"AX")!=0) goto done;
+if(ND_MP_GetCount()!=5) goto done;
+ND_GetMultipointName(0,2,name);
+if(strcmp(name,"grafitti yellow")!=0) goto done;
+if(StgGetPos(&x,&y,&z)!=1 || StgGetPosZ(&mainZ,0)!=1) goto done;
+if(abs(x-5468.90)>1 || abs(y-5014.40)>1 || abs(z-mainZ)>0.5) goto done;
+
+GetSelectedOptConf(obj,oc,mic,256);
+if(strcmp(oc,"Nikon AX:P3_488only_20261212_225846_975947")!=0 || abs(z-4294.0)>0.5) goto done;
+Capture();
+ImageSaveAsEx(0,"C:/Users/AX Confocal/Documents/Codex/2026-12-12/i/outputs/Surface-series/Runs/20261212_225846_975947_10x_P3_extended488/P3-registration-488.nd2",14,0);
+if(!ExistFile("C:/Users/AX Confocal/Documents/Codex/2026-12-12/i/outputs/Surface-series/Runs/20261212_225846_975947_10x_P3_extended488/P3-registration-488.nd2")) goto done;
+strcpy(msg,"OK stationary capture saved");
+
+done:
+WriteFile("C:/Users/AX Confocal/Documents/Codex/2026-12-12/i/outputs/Surface-series/Runs/20261212_225846_975947_10x_P3_extended488/01-stationary-probe-status.txt",msg,2*strlen(msg));

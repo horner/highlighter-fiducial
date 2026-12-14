@@ -1,0 +1,2 @@
+10x_nsparc_pilot.nd2   {'Z': 9, 'C': 4, 'Y': 512, 'X': 512}
+DAPI, FITC, TRITC, Cy5

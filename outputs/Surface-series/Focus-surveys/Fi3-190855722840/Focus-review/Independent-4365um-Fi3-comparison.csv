@@ -1,0 +1,4 @@
+﻿point,mark,survey_edge_z_um,independent_frame_z_um,exposure_ms,xy_displacement_um,pair_match_r,pair_match_dx_px,pair_match_dy_px,patch_1_ratio,patch_2_ratio,patch_3_ratio,patch_4_ratio,patch_5_ratio,median_ratio,interpretation
+1,BIC green,4358.9,4365.66,220.0,0.0,0.9416,0,8,0.8952,1.0933,0.8137,1.0953,0.7633,0.8952,Three patches weakened at 4365.66; two strengthened. Mixed field evidence places the center near the peak without a single verified Z for the whole field.
+2,BIC yellow,4359.04,4365.4,220.0,0.0,0.9912,0,0,0.4811,0.5599,0.6786,0.718,0.9986,0.6786,Four patches weakened by 28% or more at 4365.40; the fifth changed by under 1%. A local peak near the 4359.04 plane is supported across the separate runs.
+5,Sharpie green,4358.88,4365.34,220.0,0.0,0.9862,0,0,1.5978,1.8054,1.6957,1.5907,1.5622,1.5978,All five patches strengthened at 4365.34. A peak has not been bracketed; features are sharper at the higher measured Z.

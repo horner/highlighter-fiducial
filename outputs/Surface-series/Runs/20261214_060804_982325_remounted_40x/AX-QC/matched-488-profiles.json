@@ -1,0 +1,139 @@
+{
+  "method": "Identical 16 bright and 16 dim, 64 by 64 native-pixel tiles prespecified in the NSPARC FITC profile, applied without shifting on both detectors at the same recorded stage XY and pixel calibration. Width uses linear interpolation between samples about half of the measured peak contrast.",
+  "bright_tiles_one_based": [
+    21,
+    8,
+    38,
+    54,
+    42,
+    14,
+    30,
+    53,
+    20,
+    13,
+    22,
+    44,
+    37,
+    60,
+    7,
+    29
+  ],
+  "dim_tiles_one_based": [
+    1,
+    32,
+    9,
+    24,
+    3,
+    40,
+    4,
+    5,
+    15,
+    18,
+    10,
+    48,
+    16,
+    56,
+    2,
+    57
+  ],
+  "profiles": {
+    "NSPARC": {
+      "peak_z_um": 2055.46,
+      "peak": 178.75453186035156,
+      "low": 3.1808929443359375,
+      "high": 35.2569580078125,
+      "low_percent_peak": 1.779475413144181,
+      "high_percent_peak": 19.723672256520075,
+      "equally_highest_planes_z_um": [
+        2055.46
+      ],
+      "half_height_lower_z_um": 2050.382964623391,
+      "half_height_upper_z_um": 2064.2975411738935,
+      "apparent_full_width_half_maximum_um": 13.914576550502261,
+      "median_individual_peak_z_um": 2055.46,
+      "individual_peak_z_range_um": [
+        2053.46,
+        2057.48
+      ],
+      "individual_peak_z_um": [
+        2056.5,
+        2055.46,
+        2055.46,
+        2057.48,
+        2055.46,
+        2055.46,
+        2055.46,
+        2056.5,
+        2057.48,
+        2056.5,
+        2055.46,
+        2055.46,
+        2056.5,
+        2054.46,
+        2053.46,
+        2055.46
+      ],
+      "stage_xy_um": [
+        6137.8,
+        4845.0
+      ],
+      "field_comparison_stage_z_um": 2055.46,
+      "pixel_um": 0.86316745750311
+    },
+    "AX": {
+      "peak_z_um": 2054.96,
+      "peak": 85.26002502441406,
+      "low": 0.850555419921875,
+      "high": 12.68560791015625,
+      "low_percent_peak": 0.997601654090906,
+      "high_percent_peak": 14.878728814029492,
+      "equally_highest_planes_z_um": [
+        2054.96
+      ],
+      "half_height_lower_z_um": 2050.464066682866,
+      "half_height_upper_z_um": 2062.290258874356,
+      "apparent_full_width_half_maximum_um": 11.826192191490009,
+      "median_individual_peak_z_um": 2054.46,
+      "individual_peak_z_range_um": [
+        2052.44,
+        2055.96
+      ],
+      "individual_peak_z_um": [
+        2054.96,
+        2054.46,
+        2054.46,
+        2055.96,
+        2054.46,
+        2054.96,
+        2054.46,
+        2054.96,
+        2055.96,
+        2055.96,
+        2054.46,
+        2054.46,
+        2055.48,
+        2052.94,
+        2052.44,
+        2054.46
+      ],
+      "stage_xy_um": [
+        6137.8,
+        4845.0
+      ],
+      "field_comparison_stage_z_um": 2055.48,
+      "pixel_um": 0.86316745750311
+    }
+  },
+  "field_registration": {
+    "unshifted_bandpass_pearson_r": 0.9850738397955824,
+    "nsparc_to_ax_shift_estimate_native_xy_pixels": [
+      -0.2830432478599505,
+      -0.002667726792481062
+    ],
+    "phase_correlation_response": 1.2269263579510152,
+    "filter_gaussian_sigmas_pixels": [
+      1.5,
+      15
+    ]
+  }
+}

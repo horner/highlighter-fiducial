@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four-channel 3D fluorescence · Graffiti yellow</title>
+<style>
+:root{font:16px/1.48 "Segoe UI",system-ui,sans-serif;color:#17343c;background:#fff;--green:#11685c;--muted:#4e666b;--rule:#c8d8d4}
+*{box-sizing:border-box}body{max-width:1260px;margin:auto;padding:24px clamp(15px,3.8vw,54px) 48px}a{color:#09655e;text-underline-offset:.16em}nav{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;border-bottom:1px solid var(--rule);padding-bottom:.85rem;color:#315655;font-size:.94rem}nav span{font-weight:650}
+header{margin:1.55rem 0 1.0rem}header small{color:var(--muted);font-weight:550}h1{font-size:clamp(1.9rem,3.8vw,3.1rem);line-height:1.08;letter-spacing:-.032em;margin:.4rem 0 .5rem}h2,h3{line-height:1.22;margin:0}p{margin:.5rem 0;max-width:83ch}.intro{font-size:1.04rem}.toolbar,.bar,.inline,.navbuttons,.links{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem}.toolbar{align-items:end;padding:.7rem 0 1rem;gap:.7rem 1rem}
+button,select,input{font:inherit;accent-color:var(--green)}button,select,input[type=number]{border:1px solid #aebfba;border-radius:5px;background:white;color:#1b4040;padding:.36rem .65rem;min-height:34px}button{cursor:pointer}button:hover,select:hover{background:#edf6f2}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #2085ad;outline-offset:2px}
+.fieldlabel{font-size:.82rem;font-weight:620;display:grid;gap:.22rem}.fieldlabel select{font-size:.92rem;font-weight:475}.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr);align-items:stretch;gap:.95rem}
+.panel{min-width:0;border:1px solid var(--rule);border-radius:9px;overflow:hidden;display:flex;flex-direction:column;background:#fff}.panelhead{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;flex-wrap:wrap;padding:.65rem .85rem}.panelhead h2{font-size:1.07rem}.detail{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.viewport{background:#070a0c;display:flex;align-items:center;justify-content:center;position:relative;min-width:0}.volport{width:100%;flex:1;min-height:285px}.volport canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}.volport canvas:active{cursor:grabbing}
+.sliceport{background:#070a0c;padding:0;display:flex;align-items:center;justify-content:center}.sliceinner{width:100%;max-width:470px;aspect-ratio:1;position:relative;min-width:0}
+#slice{display:block;width:100%;height:100%;cursor:crosshair;image-rendering:pixelated}.marker{position:absolute;width:13px;height:13px;border:1.6px solid #8cffff;box-shadow:0 0 0 1px #132127;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.scalebar{position:absolute;left:4%;bottom:5%;width:14.21%;border-bottom:3px solid white;line-height:1.3;color:#fff;text-shadow:0 1px 3px black;font-size:clamp(.62rem,1vw,.76rem);pointer-events:none;padding-bottom:1px}
+.panelbody{padding:.65rem .85rem}.navbuttons{gap:.32rem}.navbuttons button,.bar button{font-size:.81rem;min-height:31px;padding:.22rem .52rem}.aside-note,.meta-note{color:var(--muted);font-size:.84rem}.aside-note{margin:.45rem 0}.clipwrap{display:flex;align-items:center;gap:.35rem;font-size:.88rem;margin:.5rem 0 .15rem}.clipwrap input{margin:0}.numbers{font-variant-numeric:tabular-nums}#plane-label{font-size:.92rem;font-weight:650}#z-index{width:100%;margin:.5rem 0 0}.ends{display:flex;justify-content:space-between;gap:1rem;font-size:.74rem;color:var(--muted)}.bar{margin:.5rem 0;gap:.34rem}
+details{margin:1.1rem 0;border-block:1px solid var(--rule);padding:.72rem 0}summary{color:#205b54;font-weight:640;cursor:pointer}.contrast-row{display:flex;gap:.8rem 1rem;flex-wrap:wrap;align-items:end;margin:.7rem 0}.contrast-row input[type=number]{width:7em}.contrast-row input[type=range]{width:10em}.links{gap:.5rem 1.2rem;align-items:baseline;margin-top:.6rem;font-size:.94rem}.links a:first-child{font-weight:620}.below{margin-top:1.4rem}.below h2{font-size:1.18rem}.below p{font-size:.88rem;color:var(--muted)}[hidden]{display:none!important}img{max-width:100%;height:auto}.fallback{margin:1rem 0}.fallback img{display:block;width:100%}.status{color:#416569;font-size:.9rem}.status:empty{display:none}.print-preview{display:none}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}.volport{height:clamp(260px,69vw,420px);flex:none}.sliceinner{max-width:470px}.toolbar{gap:.48rem .7rem}.panelbody{padding:.6rem .74rem}.volport canvas{height:100%}header{margin-top:1.0rem}}
+@media print{@page{margin:12mm}body{padding:0;font-size:10pt}nav,.toolbar,#viewer,.status,details,.links,.fallback,.interactive-intro{display:none!important}.print-preview{display:block}.print-preview img{max-height:180mm;object-fit:contain}header{margin-top:0}.below{margin-top:0}}
+.channel-choices{border:0;padding:0;margin:0 0 1rem;min-width:0}.channel-choices legend{font-size:.9rem;font-weight:650;margin-bottom:.35rem}.channels{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}.channel{display:inline-flex;align-items:center;border:1px solid #afbfba;border-radius:6px;overflow:hidden;background:#f9fbfa;font-size:.9rem}.channel label{display:inline-flex;align-items:center;gap:.35rem;padding:.32rem .46rem;cursor:pointer;font-weight:600}.channel input{margin:0;accent-color:#176c61}.swatch{width:12px;height:12px;border-radius:3px;border:1px solid #40504d80;background:var(--swatch)}.channel button{font-size:.77rem;border:0;border-left:1px solid #c9d5d2;border-radius:0;background:#fff;padding:.25rem .42rem;min-height:32px}.channels>button{font-size:.83rem;min-height:32px}.channel:has(input:not(:checked)){background:#fff}.channel input:not(:checked)+.swatch{opacity:.4}.volhint{position:absolute;pointer-events:none;z-index:1;color:#fff;background:#12221edb;padding:.42rem .75rem;border-radius:5px}.channel-choices .meta-note{margin:.3rem 0}.counts{display:block;min-height:1.35em}
+#viewer[aria-busy=true] .cols{visibility:hidden}
+</style></head>
+<body>
+<nav aria-label="Report pages"><a href="Run-record.html">1 · Acquisition record</a><a href="3D-surface.html">2 · Disc face height</a><span aria-current="page">3 · Four-channel fluorescence</span><a href="Disc-rim-and-thickness.html">4 · Disc rim and thickness</a></nav>
+<header><small>Graffiti yellow · Point 3 · 10× dry objective</small><h1>Four-channel 3D fluorescence</h1>
+<p class="intro interactive-intro">Drag the volume to rotate. Check channels to combine their signals, or choose <b>Solo</b> to see one wavelength. The Z slider shows the same selection in a single recorded plane.</p></header>
+<p><a href="Runs/20261214_060804_982325_remounted_40x/40x-results.html"><strong>14 December 2026 · Remounted disc at 40×</strong></a> · Brightfield, NSPARC and AX Z-stacks from the remounted field.</p>
+<p><a href="#dropoff-488">Explore the new 488 nm stacks and find where the ink signal reaches background.</a></p>
+<p id="status" class="status" role="status"></p>
+<main id="viewer" hidden>
+<div class="toolbar">
+<label class="fieldlabel">Detector<select id="detector"><option value="nsparc">NSPARC CF</option><option value="ax">AX conventional</option></select></label>
+<label class="fieldlabel">Volume rendering<select id="projection"><option value="mip">Maximum intensity</option><option value="alpha">Intensity compositing</option></select></label>
+<label class="fieldlabel">Vertical scale<select id="z-scale"><option value="1">True scale (1×)</option><option value="4">4× vertical</option><option value="8" selected>8× vertical</option><option value="12">12× vertical</option></select></label>
+</div>
+<fieldset class="channel-choices"><legend>Fluorescence channels</legend><div class="channels" id="channel-controls">
+@@CHANNEL_CONTROLS@@
+<button id="all-channels" type="button">Show all</button></div></fieldset>
+<div class="cols">
+<section class="panel" aria-label="Rotatable fluorescence volume">
+<div class="panelhead"><h2>Fluorescence volume</h2><span id="angle-readout" class="detail"></span></div>
+<div class="viewport volport"><canvas id="volume" width="680" height="415" tabindex="0" aria-label="Rotatable raw fluorescence volume. Drag or use arrow keys to rotate. Home resets the view."></canvas><span id="empty-hint" class="volhint" hidden>Select a channel to display its signal.</span></div>
+<div class="panelbody">
+<div class="navbuttons"><button id="rotate-left" aria-label="Rotate left">↶ Left</button><button id="rotate-right" aria-label="Rotate right">Right ↷</button><button id="front-view">Face-on</button><button id="side-view">Side view</button><button id="zoom-in" aria-label="Zoom in">＋</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div>
+<label class="clipwrap"><input id="clip" type="checkbox"> Show only planes up to the selected Z</label><span id="extent-note" class="detail"></span>
+</div></section>
+<section class="panel" aria-label="Recorded XY plane">
+<div class="panelhead"><h2>Recorded XY plane</h2><span id="slice-kind" class="detail"></span></div>
+<div class="sliceport"><div class="sliceinner"><canvas id="slice" width="512" height="512" tabindex="0" aria-label="Original fluorescence plane. Click a pixel or use arrow keys to read its detector count."></canvas><span class="marker" id="sample-marker" hidden></span><span class="scalebar">250 µm</span></div></div>
+<div class="panelbody"><label class="numbers" for="z-index" id="plane-label">Z plane</label><input type="range" id="z-index" min="0" max="12" step="1" value="6">
+<div class="ends numbers"><span id="z-start"></span><span id="z-end"></span></div>
+<div class="bar"><button id="prev-plane" aria-label="Previous plane">Previous</button><button id="next-plane" aria-label="Next plane">Next</button><button id="best-plane">488 nm focus plane</button></div>
+<output id="voxel-readout" class="meta-note numbers counts" aria-live="polite"></output></div></section></div>
+<details><summary>Channel contrast and detector counts</summary>
+<div class="contrast-row">
+<label class="fieldlabel">Adjust channel<select id="contrast-band"><option value="405">405 nm</option><option value="488" selected>488 nm</option><option value="561">561 nm</option><option value="640">640 nm</option></select></label>
+<label class="fieldlabel">Black level (counts)<input id="black" type="number" min="0" max="4094" value="0"></label>
+<label class="fieldlabel">White level (counts)<input id="white" type="number" min="1" max="4095" value="912"></label>
+<label class="fieldlabel">Gamma <output id="gamma-value"></output><input id="gamma" type="range" min="0.5" max="3" step="0.05" value="1"></label>
+<button id="contrast-auto">Stack contrast</button><button id="contrast-full">Full 12-bit range</button></div>
+<p id="raw-range" class="meta-note"></p>
+<p class="meta-note">Each wavelength has its own display contrast and assigned color. A dim channel can appear bright on its own scale. Clicking a pixel in the XY view gives its original 12-bit counts in each channel.</p></details>
+<p class="links"><a id="download-stack" href="Graffiti-yellow-4ch-NSPARC.ome.tif" download>Download the four-channel NSPARC stack (OME-TIFF)</a><a href="Graffiti-yellow-four-channel-rotation.gif">Watch the four-channel rotation</a><a href="Graffiti-yellow-four-channel-volume.png">Compare the four channels side by side</a></p>
+</main>
+<figure id="load-fallback" class="fallback"><img src="@@PREVIEW@@" width="2054" height="1224" alt="Graffiti yellow in four recorded NSPARC fluorescence channels."></figure>
+<figure class="print-preview"><img src="@@PREVIEW@@" alt="Graffiti yellow in four recorded NSPARC fluorescence channels."></figure>
+@@DROPOFF@@
+<section class="below"><h2>Original four-channel acquisition and source data</h2>
+<p>Both detectors recorded 512 × 512 pixels in each of the original 13 planes over 48 µm. The field is 1.76 mm square and the nominal Z step is 4 µm. The four-channel volume opens at 8× vertical exaggeration. Choose <b>True scale (1×)</b> for measured proportions. The dashed box outlines the scan.</p>
+<p>Maximum intensity finds the brightest signal along each viewing ray separately for each channel, then adds their display colors. Colors can coincide in this projection when their signals are at different depths. Use a single XY plane to examine overlap at one Z. For local estimates of the disc face, <a href="3D-surface.html">open the measured heights on page 2</a>.</p>
+<p class="links"><a href="@@NSND2@@">Original NSPARC ND2</a><a href="@@AXND2@@">Original AX ND2</a><a href="Graffiti-yellow-4ch-NSPARC.ome.tif" download>Four-channel NSPARC OME-TIFF</a><a href="Graffiti-yellow-4ch-AX.ome.tif" download>Four-channel AX OME-TIFF</a><a href="Graffiti-yellow-488nm-rotation.gif">488 nm rotation preview</a></p>
+</section>
+<script type="application/json" id="raw-metadata">@@METADATA@@</script>
+@@PAYLOADS@@
+<script>@@ENGINE@@</script><script>@@CONTROL@@</script>
+</body></html>

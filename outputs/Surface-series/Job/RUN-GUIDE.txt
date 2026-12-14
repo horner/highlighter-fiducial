@@ -1,0 +1,136 @@
+HYDROXYAPATITE DISK • FIVE-POINT SURFACE SERIES
+NIS-Elements AR on the Nikon Ti2 • 10x, 20x and 40x
+
+Run the series
+
+1. Open NIS-Elements AR and confirm the connected hardware, lens and clearance.
+   Double-click "Run surface series.cmd" and choose the first objective. At
+   each objective the launcher acquires five Fi3 light fields, a point-3
+   NSPARC surface pilot, five NSPARC stacks, then five AX stacks. The launcher
+   submits native .mac files to the open NIS workspace. Move the turret and
+   select the requested optical route at the guided prompts.
+
+2. Locate the physical marks in brightfield. After an application exit or a
+   remount, compare the live 10x view with the completed 10x_light.nd2. Check
+   disk seating, orientation, ink landmarks and local Z before replaying XYZ.
+   Center one distinctive feature per mark and focus its surface. Verify five
+   checked ND Acquisition > XY rows and Include Z. The marks are BIC green,
+   BIC yellow, Graffiti yellow, Graffiti green and Sharpie green, respectively.
+   Original-five-points.xml preserves the initial 4x stage map.
+
+3. Select the Fi3 brightfield preset and stop Live. Supply a saved, verified
+   five-point NIS XML or use the current named points. When a working file is
+   specified, the macro replaces the NIS working table with those five XYZ
+   positions. Save any other list you want to keep first. The Fi3 result
+   records the actual stage list. The guided run uses its recorded-points.xml
+   to identify point 3 and keep the fluorescence acquisitions paired.
+
+4. Select the AX NSPARC light path, CF mode and four-color camera experiment.
+   Verify 405/488/561/640 nm in the camera setup. Revisit Graffiti yellow,
+   point 3, and locate its surface at 488 nm. Restore the four-channel camera
+   setting, stop Live, then enter the Z step and half-range. The half-range
+   is the distance on each side of the local focus and must be an integer
+   multiple of the step. The first completed 10x P3 pilot covered 8 um each
+   side in 2 um steps; its nine levels missed the surface focus. After brightfield
+   localization, a P3 pilot spanning 24 um each side in 3 um steps successfully
+   measured 17 levels. Recheck focus and sampling at each objective.
+
+5. Review the resulting NSPARC pilot across Z. If the surface reaches an end
+   plane, recenter or revise its range. Confirm all five local surface heights
+   before acquiring the complete NSPARC set. Supply a revised working XML if
+   needed. The launcher drives the multipoint and relative Z loops while the
+   active camera experiment collects its four colors.
+
+6. Switch to the conventional AX four-color camera experiment and stop Live.
+   Retain the same physical features, XY list, Z limits and spacing. The AX
+   camera may also record a TD channel. Verify both saved volumes before
+   advancing to the next objective.
+
+Native implementation and checks
+
+Both confocal camera experiments supply their own channel sequence. The macro
+sets the separate ND wavelength dimension to 0. A symmetric relative range
+uses positive distances for the top and bottom in ND_SetZSeriesExp. The full
+destination ND2 path goes in ND_DefineExperiment's Filename parameter with
+an empty Prefix and -1 for its reserved file-type parameter.
+
+The first attempted 10x NSPARC pilot ended in the optical-configuration module
+before a fluorescence file was saved. The corrected path changed the ND
+wavelength flag, reserved parameter and symmetric-range argument together.
+The application's internal cause was not isolated. The corrected 10x point-3
+pilot completed with all four CF channels and nine 512 x 512 planes at measured
+Z positions 4357.00 to 4373.00 um. Use this current launcher to repeat a run.
+
+Each stage gets a fresh directory under Surface-series/Runs, with its native
+.mac, stage manifest and any supplied working list. Checkpoints record stage
+XYZ, objective, turret slot and route before and after setup and acquisition.
+P3 pilots check the current XY against the reference within 1 um and the
+current Z within the requested half-range (minimum 2 um). The macro makes no
+pilot XY move. After a failure, the latest checkpoint shows how far execution
+progressed. The launcher never resubmits a failed command automatically.
+
+After acquisition, the launcher checks NIS status and verifies the file with
+the nd2 reader: every raw frame, dimensions, objective, detector mode,
+wavelengths, stage list and measured Z increments. A return code from NIS
+alone does not establish completion. Inspect file-check.txt, frame-positions.csv,
+acquisition-settings.txt and the ND2. These checks confirm acquisition geometry
+and channel content. Use the images to confirm actual surface focus.
+
+Run or prepare one stage
+
+Open a terminal in this Job folder. Replace the example paths and sampling
+with the working settings for the current objective. The NIS workspace must
+already be open for --action run or configure. --action write is file-only.
+
+  python run_surface.py --objective 10 --mode light --points "D:/run/10x.xml" --action run
+  python run_surface.py --objective 10 --mode nsparc --pilot --points "D:/run/10x.xml" --half-range 24 --step 3 --action run
+  python run_surface.py --objective 10 --mode nsparc --points "D:/run/10x.xml" --half-range 24 --step 4 --action run
+  python run_surface.py --objective 10 --mode ax --points "D:/run/10x.xml" --half-range 24 --step 4 --action run
+  python run_surface.py --verify-stage "D:/run/generated-stage-folder"
+  python run_surface.py --readback "D:/run/checkpoints"
+
+--action configure submits the settings and leaves Run now to the operator.
+--action write creates the native macro for inspection or one-time execution
+from Macro > Run Macro in NIS. --verify-stage reads an existing stage offline.
+--readback writes a native macro: when executed in NIS it records current XYZ,
+objective and light path without changing them. --output selects a new base
+directory. The workflow uses the locally installed Python nd2 reader.
+
+Mounting note for this disk
+
+The verified 10x run used a full microscope slide with the inked side of the
+hydroxyapatite disk facing down. For this mounting, stop after 10x until an
+operator at the microscope establishes physical clearance for the shorter
+working distance of the 20x or 40x objective. Check clearance separately for
+each lens before selecting it or moving toward the saved surface Z. After any
+remount, relocate the ink features in brightfield and record new Z centers.
+
+Settings from the fixed-mount 10x experiment
+
+The bundle folder contains two saved NIS optical configurations and the
+five-position fluorescence sampling list. Load the relevant XML using NIS
+optical-configuration import and select that preset on its matching light
+path. Check the selected physical objective, route, channels and CF mode
+before capture. The supplied files are copies of the recorded resources.
+
+  ink_NSPARC_final488.xml                   NSPARC CF four-color camera preset
+  AX-10x-GFP-gain15.xml                    AX four-color camera preset, GFP gain 15
+  10x-fluorescence-sampling-centers.xml    XY and center Z for this 10x mount
+
+For the five-mark fluorescence comparison, use the same sampling XML in
+NSPARC and AX. Center Z in um is P1 4340, P2 4340, P3 4294, P4 4300 and
+P5 4340. A half-range of 24 um at 4 um spacing gives 13 planes per mark.
+Both modes record 405, 488, 561 and 640 nm excitation. AX also records TD.
+These center values locate the sampling windows. P5 is provisional: its
+brightfield texture was still sharpening at the highest survey plane.
+
+For Fi3 brightfield, choose the clearest measured range for each mark.
+P3 and P4 had interior peaks near 4303 and 4311 um. P1 gave a broad
+peak around 4360–4362 um and P2 around 4356–4359 um, with variation across
+the patch. P5 reached the upper boundary near 4364 um. Five independent
+surface-focus heights have not been established.
+
+Verify disk seating and registration with fresh Fi3 images. Stage Z and XY
+belong to this mount and lens; a different mount or lens requires new focus
+and landmark positions. Use a fresh output directory for every repeat to
+preserve the original acquisition and its settings.

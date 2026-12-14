@@ -1,0 +1,129 @@
+10x_nsparc_pilot.nd2
+Microscope(objectiveMagnification=10.0, objectiveName='PLAN APO λD 10x OFN25 DIC N1', objectiveNumericalAperture=0.45, zoomMagnification=1.0, immersionRefractiveIndex=1.0, projectiveMagnification=None, pinholeDiameterUm=None, modalityFlags=['fluorescence', 'laserScanConfocal', 'pmt'])
+Pixel and Z spacing (um): VoxelSize(x=3.436322635305582, y=3.436322635305582, z=2.0)
+
+AX
+Sample 1:
+  Configuration:
+  	Detector mode: NSPARC
+  	Scanner: Galvano Unidirectional
+  	Scan Mode: Band
+  	Resolution: 512 x 512
+  	Dwell Time: 2.0 usec
+  	NSPARC Mode: CF
+  
+  Components:
+  Component Cy5:
+  	Detector: 1
+  	Emission Range: 666 nm - 732 nm
+  	First DM: 405/488/561/640 (Position 1)
+  	Laser 640 nm:
+  		Enabled
+  		Power: 1.0
+  		Laser Port: Standard
+  
+  Scan Area:
+  	Zoom: 1.00
+  	Offset X: 0.00
+  	Offset Y: 0.00
+  	Rotation: 0.00
+  
+  Misc:
+  	Projection Zoom AU: 1.00
+  	Detector Port: Standard
+  	Image Mode: Normal
+  	IR Filter Position: Out
+
+Sample 2:
+  Configuration:
+  	Detector mode: NSPARC
+  	Scanner: Galvano Unidirectional
+  	Scan Mode: Band
+  	Resolution: 512 x 512
+  	Dwell Time: 2.0 usec
+  	NSPARC Mode: CF
+  
+  Components:
+  Component TRITC:
+  	Detector: 1
+  	Emission Range: 570 nm - 616 nm
+  	First DM: 405/488/561/640 (Position 1)
+  	Laser 561 nm:
+  		Enabled
+  		Power: 1.0
+  		Laser Port: Standard
+  
+  Scan Area:
+  	Zoom: 1.00
+  	Offset X: 0.00
+  	Offset Y: 0.00
+  	Rotation: 0.00
+  
+  Misc:
+  	Projection Zoom AU: 1.00
+  	Detector Port: Standard
+  	Image Mode: Normal
+  	IR Filter Position: Out
+
+Sample 3:
+  Configuration:
+  	Detector mode: NSPARC
+  	Scanner: Galvano Unidirectional
+  	Scan Mode: Band
+  	Resolution: 512 x 512
+  	Dwell Time: 2.0 usec
+  	NSPARC Mode: CF
+  
+  Components:
+  Component FITC:
+  	Detector: 1
+  	Emission Range: 502 nm - 546 nm
+  	First DM: 405/488/561/640 (Position 1)
+  	Laser 488 nm:
+  		Enabled
+  		Power: 0.2
+  		Laser Port: Standard
+  
+  Scan Area:
+  	Zoom: 1.00
+  	Offset X: 0.00
+  	Offset Y: 0.00
+  	Rotation: 0.00
+  
+  Misc:
+  	Projection Zoom AU: 1.00
+  	Detector Port: Standard
+  	Image Mode: Normal
+  	IR Filter Position: Out
+
+Sample 4:
+  Configuration:
+  	Detector mode: NSPARC
+  	Scanner: Galvano Unidirectional
+  	Scan Mode: Band
+  	Resolution: 512 x 512
+  	Dwell Time: 2.0 usec
+  	NSPARC Mode: CF
+  
+  Components:
+  Component DAPI:
+  	Detector: 1
+  	Emission Range: 430 nm - 475 nm
+  	First DM: 405/488/561/640 (Position 1)
+  	Laser 405 nm:
+  		Enabled
+  		Power: 1.0
+  		Laser Port: Standard
+  
+  Scan Area:
+  	Zoom: 1.00
+  	Offset X: 0.00
+  	Offset Y: 0.00
+  	Rotation: 0.00
+  
+  Misc:
+  	Projection Zoom AU: 1.00
+  	Detector Port: Standard
+  	Image Mode: Normal
+  	IR Filter Position: Out
+

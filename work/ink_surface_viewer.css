@@ -1,0 +1,39 @@
+#surface-explorer { color:#17363b; margin:1.1rem 0 2rem; }
+#surface-explorer * { box-sizing:border-box; }
+#surface-explorer [hidden] { display:none !important; }
+#surface-explorer .sv-controls { display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; align-items:end; margin:0 0 .9rem; }
+#surface-explorer .sv-controls label { display:grid; gap:.28rem; font-size:.88rem; font-weight:650; }
+#surface-explorer select, #surface-explorer button { font:inherit; color:#193b3d; border:1px solid #a7b9b6; background:white; border-radius:5px; padding:.45rem .62rem; min-height:36px; }
+#surface-explorer select { max-width:100%; }
+#surface-explorer button { cursor:pointer; }
+#surface-explorer button:hover { background:#edf5f2; }
+#surface-explorer :focus-visible { outline:3px solid #227bad; outline-offset:2px; }
+#surface-explorer .sv-panels { display:grid; grid-template-columns:minmax(0,1.73fr) minmax(215px,1fr); gap:12px; }
+#surface-explorer .sv-panel { min-width:0; display:flex; flex-direction:column; margin:0; border:1px solid #cbd9d5; border-radius:8px; background:#fff; }
+#surface-explorer .sv-title { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.2rem .6rem; padding:.8rem .9rem .35rem; }
+#surface-explorer .sv-title b { color:#203f41; font-size:1rem; }
+#surface-explorer .sv-plane { position:relative; min-width:0; height:clamp(270px,37vw,385px); }
+#surface-explorer .sv-plane canvas { width:100%; height:100%; display:block; touch-action:none; border-radius:5px; }
+#surface-explorer .sv-plane canvas[data-plot="3d"] { cursor:grab; }
+#surface-explorer .sv-plane canvas[data-plot="3d"]:active { cursor:grabbing; }
+#surface-explorer .sv-empty { position:absolute; left:10%; right:10%; top:35%; font-size:1rem; text-align:center; color:#4b6667; pointer-events:none; }
+#surface-explorer .sv-empty strong { display:block; color:#234345; margin-bottom:.35rem; }
+#surface-explorer .sv-map { position:relative; align-self:center; display:block; margin:auto; width:calc(100% - 1.6rem); max-width:335px; }
+#surface-explorer .sv-map canvas { width:100%; height:auto; background:#182322; display:block; cursor:crosshair; touch-action:manipulation; }
+#surface-explorer .sv-panel footer { border:0; color:#405e5e; font-size:.82rem; line-height:1.4; padding:.15rem .9rem .85rem; margin:0; }
+#surface-explorer .sv-stats { margin:.45rem 0; font-size:.91rem; line-height:1.45; color:#264b4c; }
+#surface-explorer .sv-toolrow { display:flex; align-items:center; gap:.35rem; flex-wrap:wrap; margin:.65rem 0 .3rem; }
+#surface-explorer .sv-toolrow button { min-height:32px; padding:.25rem .50rem; font-size:.84rem; }
+#surface-explorer .sv-toggle { font-size:.8rem; color:#456263; white-space:nowrap; font-weight:normal; }
+#surface-explorer .sv-toggle input { vertical-align:middle; accent-color:#176b64; }
+#surface-explorer .sv-legend { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; font-size:.83rem; color:#29494b; margin:.25rem 0 .7rem; }
+#surface-explorer .sv-gradient { display:inline-block; height:10px; width:95px; border:1px solid #698788; border-radius:2px; }
+#surface-explorer .sv-pick { font-variant-numeric:tabular-nums; margin:.55rem 0 0; display:block; }
+@media (max-width:720px) {
+  #surface-explorer .sv-panels { grid-template-columns:minmax(0,1fr); }
+  #surface-explorer .sv-map { max-width:320px; margin:.25rem auto; }
+  #surface-explorer .sv-plane { height:300px; }
+}
+@media print {
+  #surface-explorer { display:none; }
+}

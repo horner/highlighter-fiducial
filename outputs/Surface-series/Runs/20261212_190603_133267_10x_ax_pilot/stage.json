@@ -1,0 +1,9 @@
+{
+  "target": "10x_ax_pilot.nd2",
+  "mode": "ax",
+  "objective": 10,
+  "pilot": true,
+  "half_range": 24.0,
+  "step": 3.0,
+  "working_points": true
+}

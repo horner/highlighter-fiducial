@@ -1,0 +1,164 @@
+{
+  "detector": "AX",
+  "native_channels": [
+    "GFP"
+  ],
+  "fluorescence_channels": [
+    "GFP"
+  ],
+  "target_channel": "GFP",
+  "detector_modes": [
+    "Multi-Channel"
+  ],
+  "pixel_um": 3.436322635305582,
+  "numerical_aperture": 0.45,
+  "event_power_percent": [
+    0.2
+  ],
+  "event_gain_percent": [
+    15.0
+  ],
+  "enabled_lasers_nm_power_pct": [
+    [
+      488,
+      0.2
+    ]
+  ],
+  "dwell_time_usec": [
+    1.0
+  ],
+  "emission_nm": [
+    500,
+    550
+  ],
+  "target_gain_percent": 15.0,
+  "source": "C:\\Users\\AX Confocal\\Documents\\Codex\\2026-12-12\\i\\outputs\\Surface-series\\Runs\\20261212_225926_101108_10x_P3_extended488\\P3-488-Z4052-4372-step2.nd2",
+  "plane_count": 161,
+  "z_low_um": 4051.92,
+  "z_high_um": 4372.0,
+  "median_step_um": 2.0,
+  "actual_step_range_um": [
+    1.8999999999996362,
+    2.1200000000008004
+  ],
+  "reference_file": "C:\\Users\\AX Confocal\\Documents\\Codex\\2026-12-12\\i\\outputs\\Surface-series\\Runs\\20261212_192213_249714_10x_ax\\10x_ax.nd2",
+  "landmark": {
+    "status": "matched",
+    "best": {
+      "new_plane": 118,
+      "archive_plane": 5,
+      "new_z": 4285.96,
+      "archive_z": 4285.94,
+      "raw_full_field_r": 0.965154487859994,
+      "unshifted_texture_r": 0.9658995374686552
+    },
+    "candidate_pairs": [
+      {
+        "new_plane": 118,
+        "archive_plane": 5,
+        "new_z": 4285.96,
+        "archive_z": 4285.94,
+        "raw_full_field_r": 0.965154487859994,
+        "unshifted_texture_r": 0.9658995374686552
+      },
+      {
+        "new_plane": 119,
+        "archive_plane": 6,
+        "new_z": 4288.0,
+        "archive_z": 4289.96,
+        "raw_full_field_r": 0.9638239851066186,
+        "unshifted_texture_r": 0.9646641705206275
+      },
+      {
+        "new_plane": 120,
+        "archive_plane": 6,
+        "new_z": 4289.98,
+        "archive_z": 4289.96,
+        "raw_full_field_r": 0.9627261114898551,
+        "unshifted_texture_r": 0.964941553212544
+      },
+      {
+        "new_plane": 121,
+        "archive_plane": 7,
+        "new_z": 4292.0,
+        "archive_z": 4293.98,
+        "raw_full_field_r": 0.9609194611492821,
+        "unshifted_texture_r": 0.9641740708791743
+      },
+      {
+        "new_plane": 122,
+        "archive_plane": 7,
+        "new_z": 4293.94,
+        "archive_z": 4293.98,
+        "raw_full_field_r": 0.9595453753533398,
+        "unshifted_texture_r": 0.963563360598572
+      },
+      {
+        "new_plane": 123,
+        "archive_plane": 7,
+        "new_z": 4295.98,
+        "archive_z": 4293.98,
+        "raw_full_field_r": 0.955151474174926,
+        "unshifted_texture_r": 0.9621643204918258
+      },
+      {
+        "new_plane": 124,
+        "archive_plane": 8,
+        "new_z": 4297.98,
+        "archive_z": 4297.98,
+        "raw_full_field_r": 0.9550793620438929,
+        "unshifted_texture_r": 0.9627805686384192
+      },
+      {
+        "new_plane": 125,
+        "archive_plane": 9,
+        "new_z": 4299.98,
+        "archive_z": 4301.94,
+        "raw_full_field_r": 0.952658524630762,
+        "unshifted_texture_r": 0.9623740168000776
+      },
+      {
+        "new_plane": 126,
+        "archive_plane": 9,
+        "new_z": 4301.96,
+        "archive_z": 4301.94,
+        "raw_full_field_r": 0.9528117384516417,
+        "unshifted_texture_r": 0.9628160086441198
+      }
+    ]
+  },
+  "ink_roi_zero_based_inclusive": "x 208–303; y 128–383",
+  "reference_roi_zero_based_inclusive": "x 32–127; y 128–383",
+  "threshold": "Ink mean <= 95th percentile of 24 same-plane 32x32 reference patch means, and at most 3 of 24 ink patch means above that cutoff; three consecutive planes required.",
+  "peak_plane": 123,
+  "peak_z_um": 4295.98,
+  "peak_net_counts": 538.2010498046875,
+  "lower": {
+    "half_maximum_z_um": 4280.7732682686255,
+    "background_run": null
+  },
+  "upper": {
+    "half_maximum_z_um": 4309.566642246481,
+    "background_run": null
+  },
+  "apparent_fwhm_um": 28.79337397785548,
+  "lowest_plane": {
+    "ti2_z_um": 4051.92,
+    "ink_counts": 53.667032877604164,
+    "reference_counts": 50.0450439453125,
+    "net_counts": 3.6219889322916643,
+    "percent_of_measured_peak": 0.672980651673957,
+    "compatible_with_reference": false,
+    "stripe_patches_above_reference_p95": 24
+  },
+  "highest_plane": {
+    "ti2_z_um": 4372.0,
+    "ink_counts": 66.6114501953125,
+    "reference_counts": 49.88134765625,
+    "net_counts": 16.7301025390625,
+    "percent_of_measured_peak": 3.1085228364258732,
+    "compatible_with_reference": false,
+    "stripe_patches_above_reference_p95": 24
+  },
+  "peak_at_scan_edge": false
+}

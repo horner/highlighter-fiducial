@@ -1,0 +1,113 @@
+{
+  "detector": "AX",
+  "native_channels": [
+    "GFP"
+  ],
+  "fluorescence_channels": [
+    "GFP"
+  ],
+  "target_channel": "GFP",
+  "detector_modes": [
+    "Multi-Channel"
+  ],
+  "pixel_um": 3.436322635305582,
+  "numerical_aperture": 0.45,
+  "event_power_percent": [
+    0.2
+  ],
+  "event_gain_percent": [
+    15.0
+  ],
+  "enabled_lasers_nm_power_pct": [
+    [
+      488,
+      0.2
+    ]
+  ],
+  "dwell_time_usec": [
+    1.0
+  ],
+  "emission_nm": [
+    500,
+    550
+  ],
+  "target_gain_percent": 15.0,
+  "source": "C:\\Users\\AX Confocal\\Documents\\Codex\\2026-12-12\\i\\outputs\\Surface-series\\Runs\\20261212_225926_101108_10x_P3_extended488\\P3-488-Z2052-4052-step25.nd2",
+  "plane_count": 81,
+  "z_low_um": 2051.88,
+  "z_high_um": 4052.0,
+  "median_step_um": 25.0,
+  "actual_step_range_um": [
+    24.920000000000073,
+    25.059999999999945
+  ],
+  "reference_file": "C:\\Users\\AX Confocal\\Documents\\Codex\\2026-12-12\\i\\outputs\\Surface-series\\Runs\\20261212_192213_249714_10x_ax\\10x_ax.nd2",
+  "landmark": {
+    "status": "No near-focus overlap for image registration",
+    "candidate_pairs": []
+  },
+  "ink_roi_zero_based_inclusive": "x 208–303; y 128–383",
+  "reference_roi_zero_based_inclusive": "x 32–127; y 128–383",
+  "threshold": "Ink mean <= 95th percentile of 24 same-plane 32x32 reference patch means, and at most 3 of 24 ink patch means above that cutoff; three consecutive planes required.",
+  "peak_plane": 81,
+  "peak_z_um": 4052.0,
+  "peak_net_counts": 3.6747639973958357,
+  "lower": {
+    "half_maximum_z_um": null,
+    "background_run": {
+      "first_compatible_z_um": 2226.98,
+      "nearer_noncompatible_z_um": 2252.0,
+      "three_plane_indices": [
+        8,
+        7,
+        6
+      ],
+      "three_z_um": [
+        2226.98,
+        2202.0,
+        2176.96
+      ],
+      "any_farther_plane_above_rule": true
+    }
+  },
+  "upper": {
+    "half_maximum_z_um": null,
+    "background_run": null
+  },
+  "apparent_fwhm_um": null,
+  "lowest_plane": {
+    "ti2_z_um": 2051.88,
+    "ink_counts": 50.227335611979164,
+    "reference_counts": 50.166748046875,
+    "net_counts": 0.0605875651041643,
+    "percent_of_measured_peak": 1.6487471072183242,
+    "compatible_with_reference": true,
+    "stripe_patches_above_reference_p95": 3,
+    "percent_of_reference_peak": 0.011257422319438331
+  },
+  "highest_plane": {
+    "ti2_z_um": 4052.0,
+    "ink_counts": 53.968831380208336,
+    "reference_counts": 50.2940673828125,
+    "net_counts": 3.6747639973958357,
+    "percent_of_measured_peak": 100.0,
+    "compatible_with_reference": false,
+    "stripe_patches_above_reference_p95": 24,
+    "percent_of_reference_peak": 0.6827864789058667
+  },
+  "peak_at_scan_edge": true,
+  "peak_reference": {
+    "file": "C:\\Users\\AX Confocal\\Documents\\Codex\\2026-12-12\\i\\outputs\\Surface-series\\Runs\\20261212_225926_101108_10x_P3_extended488\\P3-488-Z4052-4372-step2\\extended-488-summary.json",
+    "peak_z_um": 4295.98,
+    "peak_net_counts": 538.2010498046875,
+    "measured_side": "lower",
+    "overlapping_planes": [
+      {
+        "scout_z_um": 4052.0,
+        "scout_net_counts": 3.6747639973958357,
+        "reference_z_um": 4051.92,
+        "reference_net_counts": 3.6219889322916643
+      }
+    ]
+  }
+}

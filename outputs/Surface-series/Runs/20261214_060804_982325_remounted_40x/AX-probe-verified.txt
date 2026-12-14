@@ -1,0 +1,22 @@
+{
+  "mode": "AX",
+  "channels": [
+    "GFP"
+  ],
+  "z_um": 2079.18,
+  "xy_um": [
+    6137.8,
+    4845.0
+  ],
+  "pixel_um": 0.86316745750311,
+  "excitation_nm": 488,
+  "power_pct": 0.2,
+  "events_gain_pct": 15.0,
+  "raw_p50_p95_p99_max": [
+    56.0,
+    81.0,
+    95.0,
+    157.0
+  ],
+  "saturated_fraction": 0.0
+}

@@ -1,0 +1,2 @@
+10x_light.nd2   {'P': 5, 'Y': 2048, 'X': 2880, 'S': 3}
+Brightfield

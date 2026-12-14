@@ -1,0 +1,11 @@
+point,ink_label,region,center_x_px,center_y_px,side_px,stage_x_mm,stage_y_mm,median_R_8bit,median_G_8bit,median_B_8bit
+1,BIC green,visually unmarked,2470,1050,200,0.63378,6.40297,198,189,168
+1,BIC green,visible ink,1200,1300,200,2.03222,6.61358,219,236,175
+2,BIC yellow,visually unmarked,320,1170,200,4.56902,7.11315,228,223,209
+2,BIC yellow,visible ink,1450,590,200,3.30721,6.53549,232,227,144
+3,Graffiti yellow,visually unmarked,440,700,200,6.68536,5.06915,230,227,214
+3,Graffiti yellow,visible ink,1550,600,200,5.46891,5.01442,238,237,99
+4,Graffiti green,visually unmarked,180,250,200,10.2531,5.65587,225,217,202
+4,Graffiti green,visible ink,1740,1060,200,8.5901,6.61645,165,225,67
+5,Sharpie green,visually unmarked,600,230,200,5.60161,9.91583,217,214,201
+5,Sharpie green,visible ink,1440,1024,200,4.72369,10.82365,127,185,25

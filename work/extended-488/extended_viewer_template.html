@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>488 nm fluorescence · Point 3</title>
+<style>
+:root{color-scheme:light;--ink:#1a2f34;--teal:#0b6b65;--line:#cfdad9;--paper:#fff;--back:#f3f6f5;--muted:#4b6568}
+*{box-sizing:border-box}body{background:var(--back);color:var(--ink);margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif}main{max-width:1200px;margin:auto;padding:24px clamp(12px,3vw,40px) 38px}header p{color:var(--muted);margin:.2em 0 1.2em}h1{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 5px}h2{font-size:19px;line-height:1.25;margin:0 0 8px}p{margin:7px 0}a{color:#075c58;text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e19735;outline-offset:2px}
+.gridlayout{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);align-items:start;gap:18px}.box{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:clamp(12px,2.2vw,22px);min-width:0}.readout{font-size:clamp(18px,2.4vw,24px);font-weight:650;font-variant-numeric:tabular-nums;line-height:1.25;margin:0 0 12px}.imageholder{position:relative;aspect-ratio:1;background:#080c0d;width:100%;overflow:hidden}.imageholder img,.imageholder canvas{display:block;position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.imageholder canvas[hidden]{display:none}.roi{position:absolute;top:25%;height:50%;width:18.75%;opacity:0;border:1.5px solid #ffc16b;pointer-events:none}.imageholder.show .roi{opacity:1}.ink-roi{left:40.625%}.ref-roi{left:6.25%;border:1.5px dashed #6be3ed}.statline,label,.help{font-size:13px}.help{color:var(--muted)}.controls{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:8px 0 4px}button{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:5px;cursor:pointer}.controls button{width:36px;height:34px;font-weight:650}.controls button:disabled{opacity:.4}.controls input{width:100%;accent-color:var(--teal)}.tools{margin-top:5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.tools input{accent-color:var(--teal)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:9px 0;padding:8px 0;gap:8px}.stats dd,.stats dt{margin:0}.stats dt{font-size:12px;color:var(--muted)}.stats dd{font-size:18px;font-variant-numeric:tabular-nums;font-weight:600}.state{font-size:13px;margin:0 0 12px}.chart{display:block;width:100%;height:auto;cursor:crosshair;overflow:visible}.chart text{font-size:13px;fill:#456064}.chart .grid{stroke:#d5dedd;stroke-width:1}.key{font-size:13px;color:#365250;margin:0}.bottom{margin-top:16px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.card{display:block;text-align:left;padding:0 0 5px;overflow:hidden}.card:hover{border-color:var(--teal)}.card[aria-current=true]{outline:2px solid var(--teal);outline-offset:1px}.card img{width:100%;display:block;aspect-ratio:1;background:#080c0d}.card span,.card small{display:block;padding:4px 6px 0}.card span{font-weight:600;font-size:13px}.card small{font-size:12px;color:var(--muted);padding-top:0}.interpret{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.interpret p{font-size:14px}.sources,summary{font-size:13px}.sources{margin-top:14px}.sources a{margin-right:15px}summary{cursor:pointer}.error{color:#912e29;font-weight:600}.error:empty{display:none}details{margin-top:10px}details p{font-size:13px;color:var(--muted)}@media(max-width:760px){.gridlayout{grid-template-columns:1fr}.box{padding:13px}main{padding-top:15px}.cards{gap:7px}}@media print{body,main{background:white}.gridlayout{grid-template-columns:1fr 1.1fr}.controls,.tools,.sources,.help[role=status]{display:none}.box{break-inside:avoid}}
+[hidden]{display:none!important}.modes{display:flex;gap:6px;margin-bottom:12px}.modes button{padding:5px 12px;font-size:14px}.modes button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}#volume{width:100%;height:auto;display:block;aspect-ratio:1;background:#080c0d;touch-action:none;cursor:grab;image-rendering:pixelated}#volume:active{cursor:grabbing}.turns{display:grid;grid-template-columns:auto 1fr 3em;align-items:center;gap:3px 7px;margin:8px 0}.turns input{width:100%;accent-color:var(--teal)}.turns output{font-variant-numeric:tabular-nums;font-size:13px}.turnreset{font-size:13px;padding:4px 9px}
+</style></head><body><main>
+<header><h1>488 nm fluorescence through the inked surface</h1><p>Point 3 · Graffiti yellow · @@DETECTOR@@ · @@OBJECTIVE@@× dry · @@COUNT@@ measured planes</p></header>
+<div class="gridlayout"><section class="box" aria-label="Fluorescence plane">
+<div class="modes" aria-label="Fluorescence views"><button type="button" id="slice-mode" aria-pressed="true">Z planes</button><button type="button" id="volume-mode" aria-pressed="false">Rotate in 3D</button></div>
+<div id="slice-pane">
+<div id="readout" class="readout" aria-live="polite">Plane @@PLANE@@ of @@COUNT@@ · Z @@Z@@ µm</div>
+<div class="imageholder" id="holder"><img id="poster" src="@@PEAK_IMAGE@@" alt="Measured peak fluorescence plane"><canvas id="image" width="512" height="512" hidden aria-label="Fluorescence on a fixed grayscale"></canvas><i class="roi ink-roi"></i><i class="roi ref-roi"></i></div>
+<div class="controls"><button id="prev" type="button" aria-label="Previous lower Z plane">−</button><input id="plane" type="range" min="0" max="@@MAX@@" value="@@INDEX@@" step="1" aria-label="Selected Z plane"><button id="next" type="button" aria-label="Next higher Z plane">+</button></div>
+<div class="tools"><label><input type="checkbox" id="regions"> Show ink and reference regions</label><span id="pixel" class="help">Point at a pixel to read its detector count.</span></div>
+<p id="error" class="error" role="alert"></p><noscript><p>Open this HTML in a browser with JavaScript enabled to explore all planes. The peak plane and endpoint images are shown here.</p></noscript>
+<p class="help">Each plane uses the same grayscale. Black = @@BLACK@@ counts, white = @@WHITE@@ counts, display gamma 1.4. Native sampling is @@PIXEL@@ µm per pixel.</p>
+</div><div id="volume-pane" hidden><h2>3D fluorescence projection</h2><p class="help">Drag the image or use the sliders to rotate. Each view displays the brightest sampled fluorescence along the viewing direction.</p>
+<canvas id="volume" width="288" height="288" aria-label="Rotatable 488 nm fluorescence maximum-intensity projection"></canvas>
+<div class="turns"><label for="yaw">Rotation</label><input type="range" min="-180" max="180" step="1" value="-20" id="yaw"><output id="yaw-value" for="yaw">−20°</output><label for="tilt">Tilt</label><input type="range" min="-90" max="90" step="1" value="35" id="tilt"><output id="tilt-value" for="tilt">35°</output></div>
+<button class="turnreset" type="button" id="face">Face-on</button> <button class="turnreset" type="button" id="side">Side view</button>
+<p class="help"><strong>Physical scale</strong> · @@FIELD@@ × @@FIELD@@ µm in XY, @@DEPTH@@ µm between the first and last measured planes. Every plane uses its measured Ti2 Z. The projection averages 2 × 2 pixels in XY and uses the plane viewer’s fixed grayscale, with no Z interpolation. The Z planes view retains the full native pixel values.</p><p id="volume-status" class="help" aria-live="polite"></p></div>
+</section>
+<section class="box" aria-label="Axial signal profile"><h2>Fluorescence by Z position</h2><p class="key">Ink-region mean minus the off-ink reference, in detector counts. Select a point on the trace to view its plane.</p>
+<svg id="trace" class="chart" viewBox="0 0 705 200" role="img" aria-label="Measured fluorescence by microscope Z, with selected plane"><title>Background-subtracted 488 nm fluorescence at each measured plane</title>@@TRACE@@<text x="368" y="194" text-anchor="middle">Measured Ti2 Z (µm)</text></svg>
+<dl class="stats"><div><dt>Ink mean</dt><dd id="ink">—</dd></div><div><dt>Reference mean</dt><dd id="ref">—</dd></div><div><dt>Above reference</dt><dd id="net">—</dd></div></dl><p class="state" id="state"></p>
+<div class="cards">@@CARDS@@</div>
+<div class="interpret">@@RESULTS@@</div>
+<details><summary>How fluorescence was measured</summary><p>The ink region is the solid amber rectangle. The dashed cyan rectangle marks the off-ink reference. Each contains 24 patches of 32 × 32 pixels. A plane matches the reference when its ink mean is at or below the 95th percentile of its reference patch means and at most three ink patches exceed that cutoff. A return to background requires three consecutive matching planes on that side of the peak.</p><p>Each marker is a measurement at the Ti2 stage Z for that plane. The apparent width also includes the axial response of the microscope.</p></details>
+<p class="sources"><a href="@@ND2@@" download>Native ND2 stack</a><a href="@@CSV@@" download>Per-plane measurements (CSV)</a></p>@@SIBLINGS@@
+</section></div></main>
+<script type="application/json" id="data">@@DATA@@</script>
+@@RAW_PLANES@@
+<script>
+'use strict';
+const model=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id);
+const slider=el('plane'), canvas=el('image'), ctx=canvas.getContext('2d');
+const palette=Uint8Array.from({length:4096},(_,i)=>Math.round(255*Math.min(1,Math.max(0,(i-model.black)/(model.white-model.black)))**(1/1.4)));
+let chosen=model.peak, activeIndex=-1, activeSamples=null, lastProbe=null, generation=0;
+const cache=new Map();
+async function samples(idx){
+  if(cache.has(idx)) return cache.get(idx);
+  const payload=atob(el('plane-'+idx).textContent.trim());
+  const packed=Uint8Array.from(payload,c=>c.charCodeAt(0));
+  if(typeof DecompressionStream==='undefined') throw new Error('This browser cannot decompress the embedded raw planes. Open this file in a current Edge, Chrome, Firefox or Safari browser.');
+  const decoded=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  if(decoded.byteLength!==model.width*model.height*2) throw new Error('Incomplete raw plane.');
+  const view=new DataView(decoded), result=new Uint16Array(model.width*model.height);
+  for(let i=0;i<result.length;i++) result[i]=view.getUint16(i*2,true);
+  cache.set(idx,result);
+  if(cache.size>4) cache.delete(cache.keys().next().value);
+  return result;
+}
+function probe(){
+  if(lastProbe && activeSamples){
+    const [x,y]=lastProbe;
+    el('pixel').textContent='x '+x+' · y '+y+' · '+activeSamples[y*model.width+x]+' raw counts';
+  }else el('pixel').textContent='Point at a pixel to read its detector count.';
+}
+function renderMetadata(idx){
+  const p=model.planes[idx], xy=model.xy[idx];
+  slider.value=String(idx);
+  const label='Plane '+(idx+1)+' of '+model.planes.length+' · Z '+p.z.toFixed(2)+' µm';
+  el('readout').textContent=label;slider.setAttribute('aria-valuetext',label);
+  el('prev').disabled=idx===0;el('next').disabled=idx===model.planes.length-1;
+  for(const field of ['ink','ref','net']) el(field).textContent=p[field].toFixed(1);
+  el('state').textContent=p.compatible?'This plane meets the off-ink background criterion.':'This plane retains fluorescence above the off-ink criterion.';
+  el('cursor').setAttribute('x1',xy[0]);el('cursor').setAttribute('x2',xy[0]);
+  el('cursor-dot').setAttribute('cx',xy[0]);el('cursor-dot').setAttribute('cy',xy[1]);
+  for(const button of document.querySelectorAll('[data-plane]')) button.setAttribute('aria-current',String(Number(button.dataset.plane)===idx));
+}
+async function selectPlane(idx){
+  showSlices();
+  chosen=Math.max(0,Math.min(model.planes.length-1,Math.round(idx)));
+  idx=chosen;
+  const token=++generation;
+  slider.value=String(idx);
+  try{
+    const raw=await samples(idx);
+    if(token!==generation) return;
+    const rgba=ctx.createImageData(model.width,model.height);
+    for(let i=0;i<raw.length;i++){
+      const v=palette[raw[i]], pos=i*4;
+      rgba.data[pos]=v;rgba.data[pos+1]=v;rgba.data[pos+2]=v;rgba.data[pos+3]=255;
+    }
+    ctx.putImageData(rgba,0,0);activeSamples=raw;activeIndex=idx;
+    canvas.hidden=false;el('poster').hidden=true;el('error').textContent='';
+    renderMetadata(idx);probe();
+  }catch(err){
+    if(token!==generation) return;
+    chosen=activeIndex<0?model.peak:activeIndex;renderMetadata(chosen);
+    el('error').textContent='Could not display the selected raw plane. '+err.message;
+  }
+}
+slider.addEventListener('input',()=>selectPlane(Number(slider.value)));
+el('prev').addEventListener('click',()=>selectPlane(chosen-1));
+el('next').addEventListener('click',()=>selectPlane(chosen+1));
+el('regions').addEventListener('change',e=>el('holder').classList.toggle('show',e.target.checked));
+for(const button of document.querySelectorAll('[data-plane]'))button.addEventListener('click',()=>selectPlane(Number(button.dataset.plane)));
+el('trace').addEventListener('click',event=>{
+  const svg=el('trace'), pt=svg.createSVGPoint();pt.x=event.clientX;pt.y=event.clientY;
+  const x=pt.matrixTransform(svg.getScreenCTM().inverse()).x;
+  let winner=0;for(let i=1;i<model.xy.length;i++) if(Math.abs(model.xy[i][0]-x)<Math.abs(model.xy[winner][0]-x))winner=i;
+  selectPlane(winner);
+});
+canvas.addEventListener('pointermove',event=>{
+  const rect=canvas.getBoundingClientRect(), x=Math.floor((event.clientX-rect.left)*model.width/rect.width),y=Math.floor((event.clientY-rect.top)*model.height/rect.height);
+  lastProbe=x>=0&&y>=0&&x<model.width&&y<model.height?[x,y]:null;probe();
+});
+canvas.addEventListener('pointerleave',()=>{lastProbe=null;probe()});
+@@VOLUME_JS@@
+renderMetadata(model.peak);selectPlane(model.peak);
+</script></body></html>

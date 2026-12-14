@@ -1,0 +1,46 @@
+{
+  "AX": {
+    "acquisition_text": "Metadata:\r\nDimensions: XY(5) x Z(3)\r\nCamera Name: AX\r\nNumerical Aperture: 0.2\r\nRefractive Index: 1\r\nNumber of Picture Planes: 5\r\nPlane #1:\r\n Name: GFP\r\n Component Count: 1\r\n Relay Lens Magnification: 1x\r\n Modality: Widefield Fluorescence, Laser Scan Confocal\r\n Camera Settings:   Configuration:\r\n  \tDetector mode: Multi-Channel\r\n  \tScanner: Galvano Bidirectional\r\n  \tScan Mode: Band\r\n  \tResolution: 512 x 512\r\n  \tDwell Time: 1.0 usec\r\n  \tChannel Series: Balanced\r\n  \tSeries Mode: Line Series\r\n  \t\tChannel Series Pass 1:\r\n  \t\t\t[GFP, RFP, TD]\r\n  \t\tChannel Series Pass 2:\r\n  \t\t\t[DAPI, Cy5]\r\n  \r\n  Components:\r\n  Component GFP:\r\n  \tDetector: 2\r\n  \tEmission Range: 500 nm - 550 nm\r\n  \tGain: 43.1\r\n  \tOffset: 0\r\n  \tPinhole Size: 19.2 µm\r\n  \tFirst DM: 405/488/561/640 (Position 1)\r\n  \tLaser 488 nm:\r\n  \t\tEnabled\r\n  \t\tPower: 0.2\r\n  \t\tLaser Port: Standard\r\n  \r\n  Component RFP:\r\n  \tDetector: 3\r\n  \tEmission Range: 577 nm - 622 nm\r\n  \tGain: 22.2\r\n  \tOffset: 0\r\n  \tPinhole Size: 19.2 µm\r\n  \tFirst DM: 405/488/561/640 (Position 1)\r\n  \tLaser 561 nm:\r\n  \t\tEnabled\r\n  \t\tPower: 1.0\r\n  \t\tLaser Port: Standard\r\n  \r\n  Component DAPI:\r\n  \tDetector: 1\r\n  \tEmission Range: 429 nm - 474 nm\r\n  \tGain: 50.0\r\n  \tOffset: 0\r\n  \tPinhole Size: 19.2 µm\r\n  \tFirst DM: 405/488/561/640 (Position 1)\r\n  \tLaser 405 nm:\r\n  \t\tEnabled\r\n  \t\tPower: 1.0\r\n  \t\tLaser Port: Standard\r\n  \r\n  Component Cy5:\r\n  \tDetector: 4\r\n  \tEmission Range: 650 nm - 850 nm\r\n  \tGain: 50.0\r\n  \tOffset: 0\r\n  \tPinhole Size: 19.2 µm\r\n  \tFirst DM: 405/488/561/640 (Position 1)\r\n  \tLaser 640 nm:\r\n  \t\tEnabled\r\n  \t\tPower: 1.0\r\n  \t\tLaser Port: Standard\r\n  \r\n  TD:\r\n  \tGain: 38.7\r\n  \tOffset: 0\r\n  \tPinhole Size: 19.2 µm\r\n  \tFirst DM: 405/488/561/640 (Position 1)\r\n  \tLaser 488 nm\r\n  \tLaser Port: None\r\n  \t\tEnabled\r\n  \t\tPower: 0.2\r\n  \r\n  Scan Area:\r\n  \tZoom: 1.00\r\n  \tOffset X: 0.00\r\n  \tOffset Y: 0.00\r\n  \tRotation: 0.00\r\n  \r\n  Misc:\r\n  \tDetector Port: Standard\r\n  \tImage Mode: Normal\r\n  \tIR Filter Position: Out\r\n\r\n Microscope Settings:   Microscope: Ti2 Microscope\r\n  Polarizer, position: In\r\n  Nikon Ti2, FilterChanger(Turret1): 1 (Empty)\r\n  Nikon Ti2, FilterChanger(Turret2): 1\r\n  LightPath: L100\r\n  Condenser: 3 ()\r\n  PFS, offset: 13028\r\n  PFS, mirror: Inserted\r\n  PFS, Dish Type: Glass\r\n  Zoom: 1.00x\r\n",
+    "sizes": {
+      "P": 5,
+      "Z": 3,
+      "C": 5,
+      "Y": 512,
+      "X": 512
+    },
+    "voxel_um": {
+      "x": 8.676438827963132,
+      "y": 8.676438827963132,
+      "z": 8.0
+    },
+    "stage_point_names": [
+      "bic green",
+      "bic yellow",
+      "grafitti yellow",
+      "grafitti green",
+      "sharpie green"
+    ]
+  },
+  "NSPARC": {
+    "acquisition_text": "Metadata:\r\nDimensions: XY(5) x λ(4) x Z(3)\r\nCamera Name: AX\r\nNumerical Aperture: 0.2\r\nRefractive Index: 1\r\nNumber of Picture Planes: 4\r\nPlane #1:\r\n Name: DAPI\r\n Component Count: 1\r\n Relay Lens Magnification: 1x\r\n Modality: Widefield Fluorescence, Laser Scan Confocal, \r\n           NSPARC\r\n Camera Settings:   Configuration:\r\n  \tDetector mode: NSPARC\r\n  \tScanner: Galvano Unidirectional\r\n  \tScan Mode: Band\r\n  \tLine Integrating: 4x\r\n  \tResolution: 512 x 512\r\n  \tDwell Time: 2.0 usec\r\n  \tNSPARC Mode: CF\r\n  \r\n  Components:\r\n  Component Cy5:\r\n  \tDetector: 1\r\n  \tEmission Range: 666 nm - 732 nm\r\n  \tAveraging: 4x\r\n  \tFirst DM: 405/488/561/640 (Position 1)\r\n  \tLaser 640 nm:\r\n  \t\tEnabled\r\n  \t\tPower: 1.0\r\n  \t\tLaser Port: Standard\r\n  \r\n  Scan Area:\r\n  \tZoom: 1.00\r\n  \tOffset X: 0.00\r\n  \tOffset Y: 0.00\r\n  \tRotation: 0.00\r\n  \r\n  Misc:\r\n  \tProjection Zoom AU: 1.00\r\n  \tDetector Port: Standard\r\n  \tImage Mode: Normal\r\n  \tIR Filter Position: Out\r\n\r\n Microscope Settings:   Microscope: Ti2 Microscope\r\n  Polarizer, position: In\r\n  Nikon Ti2, FilterChanger(Turret1): 1 (Empty)\r\n  Nikon Ti2, FilterChanger(Turret2): 1\r\n  LightPath: L100\r\n  Condenser: 3 ()\r\n  PFS, offset: 13028\r\n  PFS, mirror: Inserted\r\n  PFS, Dish Type: Glass\r\n  Zoom: 1.00x\r\n",
+    "sizes": {
+      "P": 5,
+      "Z": 3,
+      "C": 4,
+      "Y": 512,
+      "X": 512
+    },
+    "voxel_um": {
+      "x": 8.676438827963132,
+      "y": 8.676438827963132,
+      "z": 8.0
+    },
+    "stage_point_names": [
+      "bic green",
+      "bic yellow",
+      "grafitti yellow",
+      "grafitti green",
+      "sharpie green"
+    ]
+  }
+}

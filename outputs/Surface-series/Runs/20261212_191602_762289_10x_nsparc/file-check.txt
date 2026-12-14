@@ -1,0 +1,2 @@
+10x_nsparc.nd2   {'P': 5, 'Z': 13, 'C': 4, 'Y': 512, 'X': 512}
+DAPI, FITC, TRITC, Cy5

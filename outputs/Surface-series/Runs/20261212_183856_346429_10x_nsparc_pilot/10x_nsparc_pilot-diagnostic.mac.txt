@@ -1,0 +1,27 @@
+// The launcher supplies a unique destination for every invocation.
+char route[256];
+char point[256];
+char message[512];
+double mag;
+int count;
+if(ExistFile("C:/Users/AX Confocal/Documents/Codex/2026-12-12/i/outputs/Surface-series/Runs/20261212_183856_346429_10x_nsparc_pilot/nis-status.txt")) goto end;
+strcpy(message,"NIS has a running acquisition or live stream.");
+if(ND_IsInExperimentCapture()) goto report;
+if(Get_Info(INFO_LIVESTATUS)) goto report;
+mag = GetCurrentObjMagnification();
+sprintf(message,"Objective mismatch. NIS reports %f x.","mag");
+if(mag != 10) goto report;
+GetCurrentLightPathName(route,256);
+sprintf(message,"Light-path mismatch. NIS reports %s.","route");
+if(strcmp(route,"AX NSPARC") != 0) goto report;
+strcpy(message,"Target ND2 file already exists.");
+if(ExistFile("C:/Users/AX Confocal/Documents/Codex/2026-12-12/i/outputs/Surface-series/Runs/20261212_183856_346429_10x_nsparc_pilot/10x_nsparc_pilot.nd2")) goto report;
+ND_SetZSeriesExp(2,45.00000000,0,-45.00000000,5.00000000,19,0,1,"","","");
+ND_DefineExperiment(0,0,1,1,1,"C:/Users/AX Confocal/Documents/Codex/2026-12-12/i/outputs/Surface-series/Runs/20261212_183856_346429_10x_nsparc_pilot/10x_nsparc_pilot.nd2","",0,0,0,0);
+ND_RunExperiment(0);
+strcpy(message,"NIS returned from acquisition. Check the saved ND2.");
+report:
+WriteFile("C:/Users/AX Confocal/Documents/Codex/2026-12-12/i/outputs/Surface-series/Runs/20261212_183856_346429_10x_nsparc_pilot/nis-status.txt",message,2*strlen(message));
+SetCommandText(message);
+end:
+;

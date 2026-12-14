@@ -1,0 +1,85 @@
+<div id="p3-drop-plane">
+  <style>
+    #p3-drop-plane{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--font-size-base)*.55);min-width:0}
+    #p3-drop-plane .views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--font-size-base)*.8)}
+    #p3-drop-plane .frames{position:relative;aspect-ratio:1;min-width:0}
+    #p3-drop-plane .frames img{width:100%;height:100%;display:block}
+    #p3-drop-plane .region{position:absolute;pointer-events:none;top:25%;height:50%;width:18.75%;box-sizing:border-box}
+    #p3-drop-plane .ink{left:40.625%;border:2px solid var(--viz-series-1)}
+    #p3-drop-plane .bg{left:6.25%;border:2px dashed var(--viz-series-2)}
+    #p3-drop-plane .key{display:inline-block;width:1em;height:.7em;margin-right:.2em;vertical-align:middle;box-sizing:border-box}
+    #p3-drop-plane .capture{display:grid;gap:.25em;grid-template-columns:minmax(0,1fr)}
+    #p3-drop-plane [data-ui="z"]{width:min(100%,24rem)}
+    #p3-drop-plane .key.ink,#p3-drop-plane .key.bg{position:static}
+    #p3-drop-plane .series{min-width:0;max-width:100%}
+    #p3-drop-plane output{overflow-wrap:anywhere}
+    #p3-drop-plane .pane-label{min-height:2.75em;display:grid;align-content:end}
+  </style>
+  <h3>Graffiti yellow · 488 nm through focus</h3>
+  <div class="viz-row"><label class="form-label series">Acquisition
+    <select data-ui="scan" class="form-select"><option value="nsparc">NSPARC · final stack</option><option value="ax">AX · final stack</option><option value="pilot">NSPARC · earlier high-Z stack</option></select></label></div>
+  <div class="views">
+    <div class="capture">
+      <div class="pane-label"><span>Selected plane</span><output data-ui="left-z" class="tabular-nums text-small"></output></div>
+      <div class="frames"><img data-ui="left" alt="Selected native XY fluorescence field, shown at a fixed display contrast"><span class="region ink"></span><span class="region bg"></span></div>
+    </div>
+    <div class="capture">
+      <div class="pane-label"><span>Final stack · peak plane</span><output data-ui="right-z" class="tabular-nums text-small"></output></div>
+      <div class="frames"><img data-ui="right" alt="Final stack's brightest background-subtracted stripe plane, same field and contrast"><span class="region ink"></span><span class="region bg"></span></div>
+    </div>
+  </div>
+  <div class="viz-row text-small"><span><i class="key ink"></i> Ink stripe</span><span><i class="key bg"></i> Local background</span></div>
+  <div class="viz-row"><label for="p3-drop-slider">Z plane <output data-ui="n" class="tabular-nums"></output></label><input id="p3-drop-slider" data-ui="z" class="form-range" type="range" min="1" max="13" value="1"></div>
+  <div class="viz-row"><button data-ui="low" class="btn" type="button">Lowest Z</button><button data-ui="peak" class="btn" type="button">Peak</button><button data-ui="high" class="btn" type="button">Highest Z</button></div>
+  <output class="tabular-nums" data-ui="value" aria-live="polite"></output>
+  <span data-ui="counts" class="text-small tabular-nums"></span>
+  <span data-ui="window" class="text-muted text-small"></span>
+  <template data-ui="data">@@DATA@@</template>
+</div>
+<script>
+(() => {
+  "use strict";
+  const root=document.getElementById("p3-drop-plane");
+  if(!root)return;
+  const el=key=>root.querySelector('[data-ui="'+key+'"]');
+  const data=JSON.parse(el("data").content.textContent);
+  const scan=el("scan"),slider=el("z");
+  function display(){
+    const s=data[scan.value],final=data[s.ref], idx=Math.min(s.z.length-1,Math.max(0,Number(slider.value)-1));
+    const n=s.z.length;
+    slider.max=n;slider.value=idx+1;
+    const peak=final.peak,excess=s.ink[idx]-s.bg[idx];
+    const percent=s.peak===null?null:100*excess/(final.ink[peak]-final.bg[peak]);
+    const z=v=>v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" µm";
+    el("left-z").textContent="Z "+z(s.z[idx]);
+    el("right-z").textContent="Z "+z(final.z[peak]);
+    el("left").src=s.imgs[idx];
+    el("right").src=final.imgs[peak];
+    el("n").textContent=(idx+1)+" / "+n;
+    el("value").textContent=percent===null?"Net fluorescence "+excess.toFixed(1)+" counts · separate acquisition":
+      "Net fluorescence "+excess.toFixed(1)+" counts · "+percent.toFixed(1)+"% of peak";
+    el("counts").textContent="Mean ink "+s.ink[idx].toFixed(1)+" · mean local background "+s.bg[idx].toFixed(1)+" counts per pixel";
+    el("window").textContent="Both views use "+s.lo+"–"+s.hi+" counts, gamma "+s.gamma+" · @@SIZE@@ × @@SIZE@@ preview";
+    el("peak").disabled=s.peak===null;
+    el("low").disabled=idx===0;el("high").disabled=idx===n-1;
+  }
+  function remember(){
+    if(window.openai?.setWidgetState)Promise.resolve(window.openai.setWidgetState({modelContent:{version:1,scan:scan.value,plane:+slider.value},privateContent:null})).catch(()=>{});
+  }
+  function restore(state){
+    const s=state?.modelContent??state;
+    if(s?.version===1&&s.scan&&Object.hasOwn(data,s.scan)){
+      scan.value=s.scan;slider.max=data[s.scan].z.length;
+      if(Number.isInteger(s.plane))slider.value=s.plane;
+    }
+    display();
+  }
+  scan.onchange=()=>{slider.max=data[scan.value].z.length;slider.value=1;display();remember();};
+  slider.oninput=display;slider.onchange=remember;
+  for(const id of ["low","peak","high"])el(id).onclick=()=>{
+    const s=data[scan.value];slider.value=id==="low"?1:id==="high"?s.z.length:s.peak+1;display();remember();
+  };
+  restore(window.openai?.widgetState);
+  window.addEventListener("openai:set_globals",ev=>{if(ev.detail?.globals?.widgetState)restore(ev.detail.globals.widgetState);});
+})();
+</script>

@@ -1,0 +1,17 @@
+10x_light.nd2
+Microscope(objectiveMagnification=10.0, objectiveName='PLAN APO λD 10x OFN25 DIC N1', objectiveNumericalAperture=0.45, zoomMagnification=0.55, immersionRefractiveIndex=1.0, projectiveMagnification=None, pinholeDiameterUm=None, modalityFlags=['brightfield', 'camera'])
+Pixel and Z spacing (um): VoxelSize(x=0.4335046547225745, y=0.4335046547225745, z=1.0)
+
+Color Camera Nikon DS-Fi3
+
+Camera Type: Nikon DS-Fi3
+Binning: 1.0x1.0
+Exposure: 220 ms
+Gain: 2.0x
+Sharpness: Medium
+Brightness: 0.00
+Hue: 0.00
+Saturation: 0.00
+WB Red: 2.36
+WB Blue: 2.96
+Scene Mode: Neutral

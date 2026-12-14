@@ -1,0 +1,41 @@
+{
+  "source": "C:\\Users\\AX Confocal\\Documents\\Codex\\2026-12-12\\i\\outputs\\Surface-series\\Runs\\20261214_060804_982325_remounted_40x\\Fi3-Z2018.5-2078.5-by2-fixed.nd2",
+  "detector": "Fi3",
+  "channel": "Brightfield",
+  "bit_depth": 8,
+  "objective_x": 40.0,
+  "image_native_yx": [
+    2048,
+    2880
+  ],
+  "pixel_xy_um": [
+    0.10909090909090907,
+    0.10909090909090907
+  ],
+  "point_index": 1,
+  "na": 0.95,
+  "varying_capture_settings": {},
+  "plane_count": 31,
+  "z_range_um": [
+    2018.46,
+    2078.5
+  ],
+  "median_step_um": 2.0,
+  "median_stage_xy_um": [
+    6137.8,
+    4845.0
+  ],
+  "metric": "Relative squared gradient, Fi3 green",
+  "status_counts": {
+    "boundary": 4,
+    "unbracketed": 21
+  },
+  "bracketed_peak_stage_z_um": [],
+  "bracketed_peak_distribution_um": null,
+  "displayed_tile": 18,
+  "displayed_peak_stage_z_um": 2018.46,
+  "displayed_status": "boundary",
+  "reference_tiles": [],
+  "fluorescence_min_peak_counts_above_ref": null,
+  "interpretation": "Tile maxima describe optical features. Assigning a mineral interface requires independent identification of that surface."
+}

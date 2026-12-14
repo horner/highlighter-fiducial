@@ -1,0 +1,6 @@
+﻿point_id,ink,"AX 405 nm DAPI (ink minus blank, AU)","NSPARC 405 nm DAPI (ink minus blank, AU)","AX 488 nm GFP (ink minus blank, AU)","NSPARC 488 nm FITC (ink minus blank, AU)","AX 561 nm RFP (ink minus blank, AU)","NSPARC 561 nm TRITC (ink minus blank, AU)","AX 640 nm Cy5 (ink minus blank, AU)","NSPARC 640 nm Cy5 (ink minus blank, AU)"
+1,BIC green,38.0,51.0,373.0,34.0,22.0,0.0,468.0,167.0
+2,BIC yellow,11.0,21.0,416.0,35.0,25.0,0.0,9.0,4.0
+3,Graffiti yellow,0.0,8.0,1739.0,733.0,97.0,0.0,0.0,0.0
+4,Graffiti green,0.0,-1.0,226.0,74.0,8.0,0.0,0.0,0.0
+5,Sharpie green,0.0,0.0,9.0,1.0,1.0,0.0,0.0,0.0

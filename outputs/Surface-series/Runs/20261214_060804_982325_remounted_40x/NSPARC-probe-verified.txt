@@ -1,0 +1,25 @@
+{
+  "mode": "NSPARC",
+  "channels": [
+    "DAPI",
+    "FITC",
+    "TRITC",
+    "Cy5"
+  ],
+  "z_um": 2079.1,
+  "xy_um": [
+    6137.8,
+    4845.0
+  ],
+  "pixel_um": 0.86316745750311,
+  "excitation_nm": 488,
+  "power_pct": 0.2,
+  "events_gain_pct": 0.0,
+  "raw_p50_p95_p99_max": [
+    17.0,
+    77.0,
+    107.0,
+    214.0
+  ],
+  "saturated_fraction": 0.0
+}

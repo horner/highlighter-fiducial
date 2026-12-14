@@ -1,0 +1,84 @@
+{
+  "label": "NSPARC",
+  "source": "NSPARC-Z2018.5-2078.5-by1.nd2",
+  "channel": "FITC",
+  "bitsCeiling": 4095,
+  "px": 0.86316745750311,
+  "py": 0.86316745750311,
+  "H": 512,
+  "W": 512,
+  "yStart": 252,
+  "yStop": 260,
+  "n": 61,
+  "xy": [
+    6137.8,
+    4845.0
+  ],
+  "settings": [
+    [
+      null,
+      null
+    ]
+  ],
+  "cameraToStageOrientation": [
+    -0.999682577030578,
+    -0.025194149747560093,
+    0.025194149747560093,
+    -0.999682577030578
+  ],
+  "low": 2018.42,
+  "high": 2078.48,
+  "step": 1.0,
+  "fieldSizeUm": [
+    441.9417382415923,
+    441.9417382415923
+  ],
+  "stripWidthUm": 6.90533966002488,
+  "tileRule": "8 by 8 equal non-overlapping raw-mean tiles. Require an interior measured maximum; the decline to each endpoint must be at least 15% of the raw maximum and at least three noise standard deviations (MAD of second differences / sqrt(6)). Exclude competing local maxima >3 planes away within 4% of the peak-to-endpoint amplitude. No background subtraction.",
+  "saturationCount": 0,
+  "maxSaturationPlane": 0,
+  "totalPixels": 15990784,
+  "rawMin": 0,
+  "rawMax": 965,
+  "bracketedTileCount": 64,
+  "lowEndpointTileCount": 0,
+  "highEndpointTileCount": 0,
+  "bracketedTileRangeUm": [
+    2053.46,
+    2056.5,
+    2065.44
+  ],
+  "fieldMean": {
+    "peak": 93.63811874389648,
+    "peakZ": 2056.5,
+    "peakZs": [
+      2056.5
+    ],
+    "first": 3.27783203125,
+    "last": 25.60934829711914,
+    "lowFraction": 0.03500531701427049,
+    "highFraction": 0.27349276812322126
+  },
+  "fieldMedian": {
+    "peak": 35.0,
+    "peakZ": 2056.5,
+    "peakZs": [
+      2056.5
+    ],
+    "first": 3.0,
+    "last": 17.0,
+    "lowFraction": 0.08571428571428572,
+    "highFraction": 0.4857142857142857
+  },
+  "fieldP95": {
+    "peak": 358.0,
+    "peakZ": 2056.5,
+    "peakZs": [
+      2056.5
+    ],
+    "first": 8.0,
+    "last": 78.0,
+    "lowFraction": 0.0223463687150838,
+    "highFraction": 0.21787709497206703
+  }
+}
