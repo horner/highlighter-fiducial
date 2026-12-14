@@ -14,7 +14,7 @@ Download or clone the repository and open the HTML files locally in a desktop br
 
 ## Analyze saved stacks
 
-The Python analyses use `nd2`, NumPy, SciPy, OpenCV (`opencv-python`), Matplotlib, and Pillow. The low-ink brightfield analysis also uses pandas, and OME-TIFF export uses tifffile. The finished HTML viewers run offline.
+The Python analyses use `nd2`, NumPy, SciPy, OpenCV (`opencv-python`), Matplotlib, and Pillow. The low-ink brightfield analysis also uses pandas, and OME-TIFF export uses tifffile. The finished HTML viewers run offline. Rebuilding reports from native acquisitions requires the original stacks. Some archived scripts also read absolute workstation paths from the run metadata, which need to be mapped to your local copies.
 
 From the repository root, this example analyzes the recorded 40× AX GFP stack and writes its figures and measurements to a new analysis folder.
 

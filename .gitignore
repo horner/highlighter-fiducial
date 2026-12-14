@@ -39,3 +39,10 @@ __pycache__/
 !/work/extended-488/extended_viewer_template.html
 !/work/remount-40/results_view.html
 /work/extended-488/repair_legacy_hook.py
+
+# Measurements and figures used to rebuild the disc-face report.
+!/work/ink-surface-data.json
+!/work/ink-3d-cross-section.png
+!/work/ink-3d-patch-audit.csv
+!/work/face-bare/surface.json
+!/work/face-td/P3-off-ink-focus.png
